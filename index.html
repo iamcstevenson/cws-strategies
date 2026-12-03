@@ -125,6 +125,15 @@ section h2{font-size:clamp(32px,4vw,44px);margin-top:12px}
 .work .more{font-weight:600}
 .shot{margin:0;height:280px;overflow:hidden;display:flex;justify-content:center;padding-top:24px;background:var(--blue-wash);border-radius:6px}
 .shot img{width:200px;height:auto;align-self:flex-start;border-radius:22px 22px 0 0;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.shot.mac img{width:220px;border-radius:12px 12px 0 0}
+.work-group{margin-top:56px}
+.work-group:first-of-type{margin-top:44px}
+.work-group h3.group-h{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--black);margin:0;display:flex;align-items:center;gap:14px}
+.work-group h3.group-h::after{content:"";flex:1;height:1px;background:currentColor;opacity:.18}
+.work-group .group-note{margin:8px 0 0;color:var(--ink);font-size:16px}
+.work-group .grid{margin-top:24px}
+.status{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--blue-wash);color:var(--black);margin-left:6px;vertical-align:middle}
+.contrib{font-size:15.5px;color:var(--ink)}
 .savings{margin-top:28px;display:flex;gap:16px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:20px 22px;max-width:760px}
 .savings p{font-size:17px}
 
@@ -313,7 +322,9 @@ footer .flogo .word{font:600 10px/1 var(--sans);letter-spacing:.34em;color:var(-
     <div class="wrap">
       <p class="eyebrow">Recent work</p>
       <h2 id="work-h">Built by CWS Strategies</h2>
-      <div class="grid">
+      <div class="work-group">
+        <h3 class="group-h">Websites</h3>
+        <div class="grid">
         <article class="card">
           <span class="label">Website</span>
           <h3>Civics Alive Kentucky</h3>
@@ -325,6 +336,11 @@ footer .flogo .word{font:600 10px/1 var(--sans);letter-spacing:.34em;color:var(-
           <p class="result"><strong>Result</strong>A site they're proud to share. We maintain it and guide their team, so they can stay focused on their mission.</p>
           <a class="more" href="https://civicsalivekentucky.org" rel="noopener">Visit the site →</a>
         </article>
+        </div>
+      </div>
+      <div class="work-group">
+        <h3 class="group-h">On the App Store</h3>
+        <div class="grid">
         <article class="card">
           <span class="label">iPhone app</span>
           <h3>Parkeet</h3>
@@ -347,6 +363,47 @@ footer .flogo .word{font:600 10px/1 var(--sans);letter-spacing:.34em;color:var(-
           <p class="result"><strong>Result</strong>Everything stays on the device, with no account, no ads, and zero running cost.</p>
           <a class="more" href="https://apps.apple.com/us/app/foqusd/id6808975864" rel="noopener">Download on the App Store →</a>
         </article>
+        </div>
+      </div>
+      <div class="work-group">
+        <h3 class="group-h">In development</h3>
+        <p class="group-note">Apps we're building now. These aren't on the App Store yet.</p>
+        <div class="grid">
+        <!-- When a dev project gets a public GitHub repo, add this inside its card, above the link:
+          <p class="contrib">Want to help build it? The code is open on <a href="https://github.com/iamcstevenson/REPO" rel="noopener">GitHub</a>. Issues and pull requests are welcome.</p>
+        -->
+        <article class="card">
+          <span class="label">iPhone app</span>
+          <h3>On My Way</h3>
+          <figure class="shot"><img src="img/onmyway-landing.webp" width="400" height="869" loading="lazy" alt="On My Way's pre-order page on a phone: the headline &quot;Find the next stop that's actually on your way.&quot; with a Reserve founding access button"></figure>
+          <dl class="case">
+            <div><dt>Challenge</dt><dd>"Search along route" shows stops behind you or across a divided highway, and you find out too late that the last good stop is gone.</dd></div>
+            <div><dt>Solution</dt><dd>Ask in plain words for what you need and how far off route you'll go. It shows only stops ahead, on your side of the road, open when you arrive, then hands off to Apple or Google Maps.</dd></div>
+          </dl>
+          <p class="result"><strong>Status</strong>Not on the App Store yet. The founding-member list is open now, with launch planned for March 1, 2027.</p>
+          <a class="more" href="https://onmyway-app.pages.dev" rel="noopener">Join the founding list →</a>
+        </article>
+        <article class="card">
+          <span class="label">iPhone app</span>
+          <h3>RepDraw</h3>
+          <figure class="shot"><img src="img/repdraw-exercises.webp" width="288" height="470" loading="lazy" alt="RepDraw's Exercises tab in dark mode: Bench Press, Chest Fly, and Incline Dumbbell Press under Chest, with Gym, Home, Barbell, and Dumbbell filters"></figure>
+          <dl class="case">
+            <div><dt>Challenge</dt><dd>Fixed workout plans get stale, and it's hard to remember what you lifted last time or which muscles you've skipped.</dd></div>
+            <div><dt>Solution</dt><dd>A weight-training log that draws your next exercise, favoring rested muscles that are behind for the week. Each card shows your last session and a target to beat.</dd></div>
+          </dl>
+          <p class="result"><strong>Status</strong>Not on the App Store. In testing now, with a body heat map, weekly stats, and form guides built in. Data stays on the phone.</p>
+        </article>
+        <article class="card">
+          <span class="label">Mac app</span>
+          <h3>iScoreboard</h3>
+          <figure class="shot mac"><img src="img/iscoreboard-scores.webp" width="380" height="590" loading="lazy" alt="iScoreboard on a Mac: today's women's college volleyball games, each row in the two teams' colors with records and start times"></figure>
+          <dl class="case">
+            <div><dt>Challenge</dt><dd>Apple Sports is a great way to follow scores, but it only runs on iPhone.</dd></div>
+            <div><dt>Solution</dt><dd>A menu bar app for the Mac covering MLB, NFL, NBA, and Division I college sports. Follow your teams, see live scores at a glance, and open any game for the box score and standings.</dd></div>
+          </dl>
+          <p class="result"><strong>Status</strong>Not on the App Store. A personal project built for daily use, and a test bed for the native Mac work we offer clients.</p>
+        </article>
+        </div>
       </div>
       <div class="savings">
         <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1.5A3.5 3.5 0 1117 18H7z"/></svg></span>
