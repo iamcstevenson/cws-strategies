@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CWS Strategies preview: Heritage, recomposed</title>
+<meta name="description" content="Preview of a redesign direction for the CWS Strategies site.">
+<meta name="claude:search" content="A redesign preview of a small web, app and Salesforce studio's one-page site, keeping its blue brand, serif headings and real app screenshots, recomposed as a portfolio-led page. Also called a design direction, homepage mockup or website concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Portfolio index · genre: editorial · theme: brand · redesign: full
+ * paper: oklch(98.6% 0.005 245) · accent: oklch(54.7% 0.134 248) · display: Source Serif 4 · body: Work Sans · hero: Stage, the screens on a deep band · nav: wordmark left, four links and one action · footer: a mast, the wordmark over three columns · signature: the shelf, six real screens standing in a row
+ * axes: light/roman-serif/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the steps are prose rows; kept them as a ruled list, not a drawn timeline */
+@import url("./tokens.css");
+@import url("./base.css");
+
+.container { max-width: var(--container); }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); background: var(--color-ink); color: var(--color-paper); padding: var(--space-sm) var(--space-md); z-index: var(--z-modal); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* nav */
+.top { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 72px; }
+.mark { display: inline-flex; align-items: baseline; gap: var(--space-xs); text-decoration: none; color: var(--color-ink); }
+.mark b { font: 600 1.75rem/1 var(--font-display); color: var(--color-accent); }
+.mark span { font: 500 var(--text-md)/1 var(--font-body); }
+.links { display: flex; align-items: center; gap: var(--space-lg); }
+.links a { text-decoration: none; font-size: var(--text-sm); color: var(--color-ink-2); padding-block: var(--space-xs); }
+.links a:hover { color: var(--color-accent); }
+@media (max-width: 52rem) { .links a:not(.btn) { display: none; } }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg); border-radius: var(--radius-card); font: 500 var(--text-md)/1 var(--font-body); text-decoration: none; border: 2px solid var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); cursor: pointer; white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.links .btn { min-height: 44px; font-size: var(--text-sm); color: var(--color-accent-ink); }
+.btn:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
+.btn:active { transform: translateY(1px); }
+.btn.ghost { background: transparent; color: var(--color-on-deep); border-color: var(--color-on-deep-2); }
+.btn.ghost:hover { background: color-mix(in oklab, var(--color-on-deep) 12%, transparent); }
+.btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+a:focus-visible, .btn:focus-visible, button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.hero a:focus-visible { outline-color: var(--color-sky); }
+
+/* hero */
+.hero { background: var(--color-paper-3); color: var(--color-on-deep); padding-block: var(--space-2xl) 0; overflow: clip; min-height: min(calc(100svh - 72px), 820px); display: grid; }
+.hero .container { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: stretch; }
+.hero .copy { padding-block: var(--space-xl) var(--space-3xl); align-self: center; }
+.shelf { align-self: end; }
+.hero h1 { color: var(--color-on-deep); font-size: clamp(2.5rem, 4vw + 0.75rem, 4.25rem); line-height: 1.04; }
+.hero .lead { margin-top: var(--space-lg); color: var(--color-on-deep-2); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.acts .btn:not(.ghost) { background: var(--color-on-deep); border-color: var(--color-on-deep); color: var(--color-paper-3); }
+.acts .btn:not(.ghost):hover { background: var(--color-on-deep-2); border-color: var(--color-on-deep-2); }
+.shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); align-items: end; }
+.shelf img { width: 100%; border-radius: 18px 18px 0 0; }
+.shelf figure { margin: 0; }
+.shelf figure:nth-child(odd) { margin-bottom: -56px; }
+.shelf figcaption { font-size: var(--text-xs); color: var(--color-on-deep-2); margin-bottom: var(--space-xs); }
+@media (max-width: 56rem) {
+  .hero .container { grid-template-columns: minmax(0, 1fr); }
+  .hero .copy { padding-bottom: var(--space-xl); }
+  .shelf figure:nth-child(odd) { margin-bottom: 0; }
+}
+
+/* sections */
+section.band { padding-block: var(--space-3xl); }
+.head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: end; }
+.head p { color: var(--color-muted); }
+@media (max-width: 56rem) { .head { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } }
+
+.services ul { list-style: none; padding: 0; margin: var(--space-2xl) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.services li { border-top: 3px solid var(--color-accent); padding-top: var(--space-lg); display: grid; gap: var(--space-sm); align-content: start; }
+.services h3 { font-size: var(--text-2xl); }
+.services .own { color: var(--color-accent-2); font-weight: 500; }
+@media (max-width: 56rem) { .services ul { grid-template-columns: minmax(0, 1fr); } }
+
+.work { background: var(--color-paper-2); }
+.rows { margin-top: var(--space-2xl); display: grid; gap: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 140px; gap: var(--gap-columns); align-items: center; padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.row:last-child { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.row h3 { font-size: var(--text-2xl); }
+.row .kind { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); }
+.row p.what { color: var(--color-ink-2); }
+.row a { font-weight: 500; color: var(--color-accent-2); display: inline-block; margin-top: var(--space-xs); }
+.row figure { margin: 0; height: 120px; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-3); display: flex; justify-content: center; padding-top: var(--space-sm); }
+.row figure img { width: 84px; height: auto; align-self: flex-start; border-radius: 10px 10px 0 0; }
+.sub { margin-top: var(--space-2xl); font: 600 var(--text-xl)/1.2 var(--font-display); }
+.note { margin-top: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); }
+@media (max-width: 56rem) { .row { grid-template-columns: minmax(0, 1fr) 96px; } .row .txt { grid-column: 1 / -1; grid-row: 2; } .row figure { grid-column: 2; grid-row: 1; height: 96px; } .row figure img { width: 64px; } }
+
+.steps { list-style: none; padding: 0; margin: var(--space-2xl) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
+.steps li { border-top: var(--rule-hair) solid var(--color-ink); padding-top: var(--space-md); display: grid; gap: var(--space-xs); }
+.steps b { font: 600 var(--text-xl)/1.2 var(--font-display); }
+.steps span { color: var(--color-ink-2); }
+@media (max-width: 56rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 34rem) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+.about { border-top: var(--rule-hair) solid var(--color-rule); }
+.about .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); }
+.about .body { display: grid; gap: var(--space-md); color: var(--color-ink-2); }
+.people { display: grid; gap: var(--space-md); }
+.people b { display: block; font: 600 var(--text-xl)/1.2 var(--font-display); }
+.people span { font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 56rem) { .about .cols, .people { grid-template-columns: minmax(0, 1fr); } }
+
+.contact { background: var(--color-paper-3); color: var(--color-on-deep); }
+.contact h2 { color: var(--color-on-deep); }
+.contact .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+.contact .cols > div > p { color: var(--color-on-deep-2); margin-top: var(--space-md); }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.f { display: grid; gap: var(--space-2xs); min-width: 0; }
+.f.wide { grid-column: 1 / -1; }
+.f label { font-size: var(--text-sm); font-weight: 500; }
+.f label i { font-style: normal; color: var(--color-on-deep-2); font-weight: 400; }
+.f input, .f textarea { font: 400 var(--text-md)/1.4 var(--font-body); color: var(--color-ink); background: var(--color-paper); border: 2px solid var(--color-paper); border-radius: var(--radius-card); padding: var(--space-sm); min-height: 48px; transition: border-color var(--dur-micro) var(--ease-out); }
+.f textarea { min-height: 128px; resize: vertical; }
+.f input:hover, .f textarea:hover { border-color: var(--color-sky); }
+.f input:focus-visible, .f textarea:focus-visible { outline: 3px solid var(--color-sky); outline-offset: 2px; }
+.f input:disabled { background: var(--color-paper-2); color: var(--color-muted); border-color: var(--color-paper-2); cursor: not-allowed; }
+.send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
+.send .btn { background: var(--color-on-deep); border-color: var(--color-on-deep); color: var(--color-paper-3); }
+.send .btn:hover { background: var(--color-on-deep-2); }
+.send p { font-size: var(--text-sm); color: var(--color-on-deep-2); }
+@media (max-width: 56rem) { .contact .cols, form { grid-template-columns: minmax(0, 1fr); } }
+
+footer { padding-block: var(--space-2xl) var(--space-lg); background: var(--color-ink); color: var(--color-on-deep-2); font-size: var(--text-sm); }
+.mast { font: 600 clamp(3rem, 8vw, 6.5rem)/0.9 var(--font-display); color: var(--color-on-deep); }
+.mast b { color: var(--color-sky); font-weight: 600; }
+.fcols { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink-2); }
+footer a { color: var(--color-on-deep); text-decoration: none; display: block; padding-block: var(--space-2xs); }
+footer a:hover { text-decoration: underline; }
+footer a:focus-visible { outline-color: var(--color-sky); }
+footer .legal { margin-top: var(--space-xl); }
+@media (max-width: 40rem) { .fcols { grid-template-columns: minmax(0, 1fr); } }
+.about .statement { max-width: 22ch; font-size: var(--text-section); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-2xl); align-items: start; }
+.three .people { margin-top: 0; grid-template-columns: minmax(0, 1fr); display: grid; }
+@media (max-width: 56rem) { .three { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="container bar">
+    <a class="mark" href="#top" aria-label="CWS Strategies, home"><b>CWS</b><span>Strategies</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a>
+      <a class="btn" href="#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="copy">
+        <h1>Websites, apps and Salesforce for small teams.</h1>
+        <p class="lead">A woman-owned Kentucky studio. You work with the people building it.</p>
+        <div class="acts">
+          <a class="btn" href="#contact">Start a project</a>
+          <a class="btn ghost" href="#work">See our work</a>
+        </div>
+      </div>
+      <div class="shelf" aria-label="Screens from our recent work">
+        <figure><figcaption>Civics Alive Kentucky</figcaption><img src="../../img/civics-alive-kentucky.webp" alt="The Civics Alive Kentucky website on a phone" width="400" height="867"></figure>
+        <figure><figcaption>Parkeet</figcaption><img src="../../img/parkeet-feed.webp" alt="Parkeet's idea feed on iPhone" width="400" height="869"></figure>
+        <figure><figcaption>Foqusd</figcaption><img src="../../img/foqusd-read-along.webp" alt="Foqusd's read-along mode on iPhone" width="400" height="869"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band services" id="services">
+    <div class="container">
+      <div class="head">
+        <h2>What we do</h2>
+        <p>Big-company tech, sized for small businesses and nonprofits, explained in plain English.</p>
+      </div>
+      <ul>
+        <li><h3>Web design</h3><p>New sites and redesigns on WordPress, with forms that feed your inbox or Salesforce.</p><p class="own">You own the site, the content and the domain.</p></li>
+        <li><h3>Apple apps</h3><p>Focused apps for iPhone, iPad and Mac that hook into the tools you already use.</p><p class="own">No servers to rent. Your data stays in your iCloud.</p></li>
+        <li><h3>Salesforce Administrator</h3><p>Automations for follow-ups and approvals, clean data, and Nonprofit Cloud setup.</p><p class="own">Plain-English support, with training for your team.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band work" id="work">
+    <div class="container">
+      <div class="head">
+        <h2>Recent work</h2>
+        <p>A nonprofit site we maintain, two apps on the App Store, and three in development.</p>
+      </div>
+      <div class="rows">
+        <article class="row"><div><h3>Civics Alive Kentucky</h3><p class="kind">Website</p></div><div class="txt"><p class="what">A full WordPress build with video, quotes and Givebutter giving. We maintain it and guide their team.</p><a href="https://civicsalivekentucky.org/">Visit the site</a></div><figure><img src="../../img/civics-alive-kentucky.webp" alt="" width="400" height="867"></figure></article>
+        <article class="row"><div><h3>Parkeet</h3><p class="kind">iPhone app, on the App Store</p></div><div class="txt"><p class="what">Park a thought in two taps, sort it later. Syncs through your own iCloud, no account.</p><a href="https://apps.apple.com/us/app/parkeet/id6823410354">Get it on the App Store</a></div><figure><img src="../../img/parkeet-feed.webp" alt="" width="400" height="869"></figure></article>
+        <article class="row"><div><h3>Foqusd</h3><p class="kind">iPhone and iPad app, on the App Store</p></div><div class="txt"><p class="what">A speed reader with read-along highlighting, high-contrast themes and VoiceOver.</p><a href="https://apps.apple.com/us/app/foqusd/id6808975864">Get it on the App Store</a></div><figure><img src="../../img/foqusd-read-along.webp" alt="" width="400" height="869"></figure></article>
+      </div>
+      <p class="sub">In development</p>
+      <p class="note">Not on the App Store yet. Project copy here is a placeholder while the Our work update lands.</p>
+      <div class="rows">
+        <article class="row"><div><h3>On My Way</h3><p class="kind">iPhone app</p></div><div class="txt"><p class="what">Stops ahead of you, on your side of the road, open when you arrive. Launch planned for March 1, 2027.</p><a href="https://onmyway-app.pages.dev">Join the founding list</a></div><figure><img src="../../img/onmyway-landing.webp" alt="" width="400" height="869"></figure></article>
+        <article class="row"><div><h3>RepDraw</h3><p class="kind">iPhone app</p></div><div class="txt"><p class="what">A lifting log that draws your next exercise, favouring rested muscles that are behind for the week.</p></div><figure><img src="../../img/repdraw-exercises.webp" alt="" width="288" height="470"></figure></article>
+        <article class="row"><div><h3>iScoreboard</h3><p class="kind">Mac app</p></div><div class="txt"><p class="what">Live MLB, NFL, NBA and college scores in the Mac menu bar, with box scores and standings.</p></div><figure><img src="../../img/iscoreboard-scores.webp" alt="" width="380" height="590"></figure></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="process">
+    <div class="container">
+      <div class="head"><h2>From first call to handoff</h2><p>The same four steps every time, so you always know what’s next.</p></div>
+      <ol class="steps">
+        <li><b>Talk it through</b><span>Your organization, your team, and what’s slowing you down.</span></li>
+        <li><b>Plan and design</b><span>A clear plan and a design to react to before anything is built.</span></li>
+        <li><b>Build and test</b><span>Tested on real devices, walked through as it comes together.</span></li>
+        <li><b>Launch and hand off</b><span>We train your team. Keep us on, or take the reins.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band about" id="about">
+    <div class="container">
+      <h2 class="statement">Big-company experience, small-team pace.</h2>
+      <div class="three">
+        <p>Our Salesforce work comes from years of running it for a national wholesale business: hundreds of field reps, thousands of retail stores.</p>
+        <p>We bring that playbook to teams of five, fifty or five hundred, at a price that fits.</p>
+        <div class="people">
+          <p><b>Cherlynn Stevenson</b><span>Founder and President</span></p>
+          <p><b>Christian Stevenson</b><span>Salesforce Administrator, web and apps</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="container cols">
+      <div>
+        <h2>Got a project in mind?</h2>
+        <p>Tell us what’s slowing your team down. The first conversation is free.</p>
+      </div>
+      <form id="contact-form" novalidate>
+        <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="org">Organization</label><input id="org" name="organization" autocomplete="organization" required></div>
+        <div class="f"><label for="site">Website <i>(optional)</i></label><input id="site" name="website" inputmode="url"></div>
+        <div class="f wide"><label for="msg">What would you like to talk about?</label><textarea id="msg" name="message" required></textarea></div>
+        <div class="send"><button class="btn" type="submit">Send message</button><p id="status" role="status">Preview only: this form sends nothing.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="mast"><b>CWS</b> Strategies</p>
+    <div class="fcols">
+      <p>Websites, Apple apps and Salesforce Administrator support for small businesses and nonprofits. Woman-owned, Kentucky.</p>
+      <nav aria-label="Services"><a href="#services">Web design</a><a href="#services">Apple apps</a><a href="#services">Salesforce</a></nav>
+      <nav aria-label="Company"><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    </div>
+    <p class="legal">© 2026 CWS, LLC. CWS Strategies is a trade name of CWS, LLC.</p>
+  </div>
+</footer>
+<script>
+{
+  const f = document.getElementById('contact-form');
+  f.addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('status').textContent = 'Preview only: nothing was sent.'; });
+}
+</script>
+</body>
+</html>

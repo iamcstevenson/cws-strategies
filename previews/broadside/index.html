@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CWS Strategies preview: Broadside</title>
+<meta name="description" content="Preview of a redesign direction for the CWS Strategies site.">
+<meta name="claude:search" content="A redesign preview of a small Kentucky web, app and Salesforce studio's one-page site, set like a printed sale bill: buff stock, tall wood-type capitals, heavy rules and one vermilion line. Also called a design direction, homepage mockup or letterpress poster website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&family=Bevan&family=Archivo+Narrow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Bill · genre: editorial · theme: Broadside (deal 3/3, seed small-kentucky-studio-builds-1c93·cb052d73·2026-12-19·r0) · redesign: full
+ * hero: Settled, fitted capitals beside one framed screen · nav: running head, wordmark centred between a note and the action · footer: a mast, the wordmark fitted over the small print · imagery: the product, printed in the ink · signature: the head fitted to the measure in wood capitals, its last line in vermilion · broadside: bill
+ * axes: light/display-condensed/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V3 · weakest: V, a sale-bill voice would shout; kept the studio's plain sentences in the small print */
+@import url("./tokens.css");
+@import url("./base.css");
+
+body { font-size: 1.125rem; color: var(--color-ink-2); }
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); background: var(--color-ink); color: var(--color-paper); padding: var(--space-sm) var(--space-md); z-index: var(--z-modal); }
+.skip:focus-visible { top: var(--space-md); }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+h1, .display { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: 1; letter-spacing: var(--tracking-display); max-width: none; }
+.fit { display: block; white-space: nowrap; }
+h2, h3, .wordmark { font-family: var(--font-display-2); font-weight: 400; text-transform: uppercase; line-height: 1; letter-spacing: 0; color: var(--color-ink); }
+h2 { font-size: clamp(2rem, 3vw + 0.75rem, 3.25rem); }
+.red { color: var(--color-accent); }
+.rule-bar { border-top: var(--rule-bar) solid var(--color-ink); }
+.frame { border: var(--rule-frame) solid var(--color-ink); box-shadow: inset 0 0 0 3px var(--color-paper), inset 0 0 0 4px var(--color-ink); padding: var(--space-sm); margin: 0; }
+
+/* running head */
+.top { border-bottom: var(--rule-hair) solid var(--color-ink); background: var(--color-paper); position: sticky; top: 0; z-index: var(--z-sticky-nav); }
+.bar { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-lg); min-height: 64px; }
+.bar .note { font-size: var(--text-sm); color: var(--color-muted); }
+.wordmark { font-size: 1.625rem; text-decoration: none; white-space: nowrap; }
+.bar nav { justify-self: end; display: flex; gap: var(--space-lg); }
+.bar nav a { white-space: nowrap; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); }
+.bar nav a:hover { color: var(--color-accent); }
+@media (max-width: 52rem) { .bar { grid-template-columns: auto minmax(0, 1fr); } .bar .note { display: none; } .bar nav a:not(:last-child) { display: none; } }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-xl); border: 3px solid var(--color-ink); background: var(--color-ink); color: var(--color-paper); font: 600 var(--text-sm)/1 var(--font-body); text-transform: uppercase; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
+.btn:active { background: var(--color-accent); border-color: var(--color-accent); }
+.btn.frame-btn { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 3px var(--color-paper), inset 0 0 0 4px var(--color-ink); }
+.btn.frame-btn:hover { background: var(--color-paper-2); }
+
+/* hero */
+.hero { padding-block: var(--space-xl) var(--space-2xl); }
+.hero .copy { max-width: 540px; }
+.plate { max-width: 400px; justify-self: start; }
+.hero .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: var(--space-2xl); align-items: center; }
+.hero .copy { min-width: 0; }
+.hero h1 { color: var(--color-ink); }
+.hero h1 .fit:nth-child(1) { font-size: 9.6rem; }
+.hero h1 .fit:nth-child(2) { font-size: 8.4rem; }
+.hero .display.red { font-size: 6.1rem; margin-top: var(--space-xs); }
+.hero .lead { margin-top: var(--space-lg); color: var(--color-ink-2); max-width: 36ch; }
+.acts { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.print { aspect-ratio: 400 / 600; overflow: hidden; }
+.print img { width: 100%; filter: grayscale(1) contrast(1.2); mix-blend-mode: multiply; }
+.plate { background: var(--color-paper); }
+.plate figcaption { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-xs); }
+@media (max-width: 56rem) { .hero .container { grid-template-columns: minmax(0, 1fr); } .plate { max-width: 320px; } }
+
+section.band { padding-block: var(--space-3xl); }
+
+/* the bill */
+.bill { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-ink); }
+.bill > div { padding: var(--space-lg) var(--space-lg) 0 0; display: grid; gap: var(--space-sm); align-content: start; }
+.bill > div + div { border-left: var(--rule-bar) solid var(--color-ink); padding-left: var(--space-lg); }
+.bill h3 { font-size: var(--text-2xl); }
+.bill .own { font-weight: 600; color: var(--color-ink); border-top: var(--rule-hair) solid var(--color-ink); padding-top: var(--space-sm); }
+@media (max-width: 56rem) { .bill { grid-template-columns: minmax(0, 1fr); } .bill > div + div { border-left: 0; padding-left: 0; border-top: var(--rule-bar) solid var(--color-ink); margin-top: var(--space-lg); } }
+
+/* particulars */
+.work { background: var(--color-paper-2); }
+.count { font-size: clamp(4rem, 11vw, 10rem); margin-top: var(--space-md); }
+.parts { margin-top: var(--space-xl); border-top: var(--rule-bar) solid var(--color-ink); }
+.part { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) minmax(0, 2fr); gap: var(--space-lg); padding-block: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); align-items: baseline; }
+.part h3 { font-size: var(--text-xl); }
+.part p { color: var(--color-ink-2); }
+.part .st { font-weight: 600; color: var(--color-ink); white-space: nowrap; }
+.part .kind { font-size: var(--text-sm); font-weight: 500; color: var(--color-muted); margin-top: var(--space-2xs); }
+.part a { color: var(--color-ink); }
+.part a:hover { color: var(--color-accent); }
+.note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
+@media (max-width: 52rem) { .part { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); } }
+
+/* timetable */
+.table4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-xl); }
+.table4 > div { border-top: var(--rule-bar) solid var(--color-ink); padding: var(--space-md) var(--space-md) 0 0; display: grid; gap: var(--space-sm); align-content: start; }
+.table4 > div + div { border-left: var(--rule-bar) solid var(--color-ink); padding-left: var(--space-md); }
+.table4 .display { font-size: clamp(3rem, 5vw, 4.5rem); color: var(--color-ink); }
+.table4 b { font: 400 var(--text-lg)/1.1 var(--font-display-2); text-transform: uppercase; color: var(--color-ink); }
+.table4 p { border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-sm); }
+@media (max-width: 56rem) { .table4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); } .table4 > div:nth-child(3) { border-left: 0; padding-left: 0; } }
+
+/* about */
+.about .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); }
+.about .body { display: grid; gap: var(--space-md); }
+.people { margin-top: var(--space-lg); border-top: var(--rule-bar) solid var(--color-ink); }
+.people p { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.people b { font: 400 var(--text-lg)/1.1 var(--font-display-2); text-transform: uppercase; color: var(--color-ink); }
+.people span { font-weight: 600; color: var(--color-ink); }
+@media (max-width: 56rem) { .about .cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* form on vermilion */
+.contact { background: var(--color-accent); color: var(--color-accent-ink); }
+.contact h2 { color: var(--color-accent-ink); }
+.contact .cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
+.contact .cols > div > p { margin-top: var(--space-md); }
+form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.f { display: grid; gap: var(--space-2xs); min-width: 0; }
+.f.wide { grid-column: 1 / -1; }
+.f label { font-size: var(--text-sm); font-weight: 600; }
+.f input, .f textarea { font: 400 var(--text-md)/1.4 var(--font-body); color: var(--color-ink); background: var(--color-accent-ink); border: var(--rule-hair) solid var(--color-ink); border-radius: 0; padding: var(--space-sm); min-height: 48px; transition: border-color var(--dur-micro) var(--ease-out); }
+.f input:hover, .f textarea:hover { border-color: var(--color-paper-3); }
+.f input:disabled { background: var(--color-paper-3); color: var(--color-muted); cursor: not-allowed; }
+.f textarea { min-height: 128px; resize: vertical; }
+.contact :focus-visible { outline-color: var(--color-ink); }
+.send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
+.send p { font-size: var(--text-sm); }
+@media (max-width: 56rem) { .contact .cols, form { grid-template-columns: minmax(0, 1fr); } }
+
+footer { padding-block: var(--space-2xl) var(--space-lg); }
+.mast { font-size: clamp(4rem, 15vw, 13.5rem); color: var(--color-ink); border-bottom: var(--rule-bar) solid var(--color-ink); padding-bottom: var(--space-sm); }
+.fcols { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-lg); font-size: var(--text-sm); }
+footer nav a { display: block; color: var(--color-ink); padding-block: var(--space-2xs); }
+footer nav a:hover { color: var(--color-accent); }
+.legal { margin-top: var(--space-xl); font-size: var(--text-sm); color: var(--color-muted); border-top: var(--rule-hair) solid var(--color-ink); padding-top: var(--space-sm); }
+@media (max-width: 40rem) { .fcols { grid-template-columns: minmax(0, 1fr); } }
+.about .statement { max-width: 22ch; font-size: var(--text-section); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--space-2xl); align-items: start; }
+.three .people { margin-top: 0; grid-template-columns: minmax(0, 1fr); display: grid; }
+@media (max-width: 56rem) { .three { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="container bar">
+    <p class="note">Websites, apps and Salesforce</p>
+    <a class="wordmark" href="#top">CWS Strategies</a>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Start a project</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="copy">
+        <h1><span class="fit">Websites, apps</span><span class="fit">and Salesforce</span></h1>
+        <p class="display red fit">Made in Kentucky</p>
+        <p class="lead">Built for small teams, by a woman-owned studio. You work with the people building it.</p>
+        <div class="acts">
+          <a class="btn" href="#contact">Start a project</a>
+          <a class="btn frame-btn" href="#work">See our work</a>
+        </div>
+      </div>
+      <figure class="frame plate">
+        <div class="print"><img src="../../img/civics-alive-kentucky.webp" alt="The Civics Alive Kentucky website on a phone" width="400" height="867"></div>
+        <figcaption>Civics Alive Kentucky, built and kept up by us</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="services">
+    <div class="container">
+      <h2>Three trades</h2>
+      <div class="bill">
+        <div><h3>Web design</h3><p>New sites and redesigns on WordPress, with forms that feed your inbox or Salesforce.</p><p class="own">You own the site, the content and the domain.</p></div>
+        <div><h3>Apple apps</h3><p>Focused apps for iPhone, iPad and Mac that hook into the tools you already use.</p><p class="own">No servers to rent. Your data stays in your iCloud.</p></div>
+        <div><h3>Salesforce admin</h3><p>Automations for follow-ups and approvals, clean data, Nonprofit Cloud setup.</p><p class="own">Plain-English support, with training for your team.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band work" id="work">
+    <div class="container">
+      <h2 class="display red count">Three live, three in the shop</h2>
+      <div class="parts">
+        <div class="part"><div><h3>Civics Alive Kentucky</h3><p class="kind">Website</p></div><p>A WordPress build with video, quotes and Givebutter giving. We maintain it.</p><a class="st" href="https://civicsalivekentucky.org">Visit the site</a></div>
+        <div class="part"><div><h3>Parkeet</h3><p class="kind">iPhone app</p></div><p>Park a thought in two taps, sort it later, synced through your own iCloud.</p><a class="st" href="https://apps.apple.com/us/app/parkeet/id6823410354">App Store</a></div>
+        <div class="part"><div><h3>Foqusd</h3><p class="kind">iPhone and iPad app</p></div><p>A speed reader with read-along highlighting, high-contrast themes and VoiceOver.</p><a class="st" href="https://apps.apple.com/us/app/foqusd/id6808975864">App Store</a></div>
+        <div class="part"><div><h3>On My Way</h3><p class="kind">iPhone app</p></div><p>Stops ahead of you, on your side of the road, open when you arrive.</p><a class="st" href="https://onmyway-app.pages.dev">Launch March 1, 2027</a></div>
+        <div class="part"><div><h3>RepDraw</h3><p class="kind">iPhone app</p></div><p>A lifting log that draws your next exercise from the muscles behind for the week.</p><p class="st">In testing</p></div>
+        <div class="part"><div><h3>iScoreboard</h3><p class="kind">Mac app</p></div><p>Live MLB, NFL, NBA and college scores in the Mac menu bar.</p><p class="st">In daily use</p></div>
+      </div>
+      <p class="note">Project lines are placeholders while the Our work update lands.</p>
+    </div>
+  </section>
+
+  <section class="band" id="process">
+    <div class="container">
+      <h2>First call to handoff</h2>
+      <div class="table4">
+        <div><span class="display">Talk</span><b>It through</b><p>Your organization, your team, and what’s slowing you down.</p></div>
+        <div><span class="display">Plan</span><b>And design</b><p>A clear plan and a design to react to before anything is built.</p></div>
+        <div><span class="display">Build</span><b>And test</b><p>Tested on real devices, walked through as it comes together.</p></div>
+        <div><span class="display">Launch</span><b>And hand off</b><p>We train your team. Keep us on, or take the reins.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band about" id="about">
+    <div class="container">
+      <h2 class="statement">Big-company experience, small-team pace</h2>
+      <div class="three">
+        <p>Our Salesforce work comes from years of running it for a national wholesale business: hundreds of field reps, thousands of retail stores.</p>
+        <p>We bring that playbook to teams of five, fifty or five hundred, at a price that fits.</p>
+        <div class="people">
+          <p><b>Cherlynn Stevenson</b><span>Founder and President</span></p>
+          <p><b>Christian Stevenson</b><span>Salesforce Administrator, web and apps</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="container cols">
+      <div><h2>Got a project in mind?</h2><p>Tell us what’s slowing your team down. The first conversation is free.</p></div>
+      <form id="contact-form" novalidate>
+        <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="org">Organization</label><input id="org" name="organization" autocomplete="organization" required></div>
+        <div class="f"><label for="site">Website, optional</label><input id="site" name="website" inputmode="url"></div>
+        <div class="f wide"><label for="msg">What would you like to talk about?</label><textarea id="msg" name="message" required></textarea></div>
+        <div class="send"><button class="btn" type="submit">Send message</button><p id="status" role="status">Preview only: this form sends nothing.</p></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p class="display mast fit">CWS Strategies</p>
+    <div class="fcols">
+      <p>Websites, Apple apps and Salesforce Administrator support for small businesses and nonprofits. Woman-owned, Kentucky.</p>
+      <nav aria-label="Services"><a href="#services">Web design</a><a href="#services">Apple apps</a><a href="#services">Salesforce</a></nav>
+      <nav aria-label="Company"><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    </div>
+    <p class="legal">© 2026 CWS, LLC. CWS Strategies is a trade name of CWS, LLC.</p>
+  </div>
+</footer>
+<script>
+{
+  document.getElementById('contact-form').addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('status').textContent = 'Preview only: nothing was sent.'; });
+  const fitAll = () => document.querySelectorAll('.fit').forEach((el) => {
+    const box = el.closest('.copy, .container');
+    if (!box) return;
+    const w = box.clientWidth - (box.classList.contains('container') ? parseFloat(getComputedStyle(box).paddingLeft) * 2 : 0);
+    el.style.fontSize = '';
+    const now = parseFloat(getComputedStyle(el).fontSize);
+    el.style.display = 'inline-block';
+    const sw = el.scrollWidth;
+    el.style.display = '';
+    if (sw > 0) el.style.fontSize = (now * w / sw).toFixed(1) + 'px';
+  });
+  document.fonts.ready.then(fitAll);
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(fitAll, 120); });
+}
+</script>
+</body>
+</html>
