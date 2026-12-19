@@ -142,49 +142,60 @@ section h2{font-size:clamp(32px,4vw,44px);margin-top:12px}
 .sf h2,.sf h3{color:var(--white)}
 .sf .eyebrow{color:#7FB8E6}
 .sf .lede{color:#D9E7F2}
-.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;margin-top:56px;padding-top:56px;border-top:1px solid rgba(255,255,255,.14)}
-.show:first-of-type{border-top:0;padding-top:0}
-.show.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+@media (max-width:860px){.pillars{grid-template-columns:1fr}}
+.pillar{border-top:2px solid #7FB8E6;padding-top:16px}
+.pillar h3{font-size:22px}
+.pillar p{margin-top:8px;font-size:16.5px}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:center;margin-top:64px;padding-top:56px;border-top:1px solid rgba(255,255,255,.14)}
+.show.wide{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}
 .show.flip .copy{order:2}
-@media (max-width:900px){.show,.show.flip{grid-template-columns:1fr;gap:28px}.show.flip .copy{order:0}}
-.show h3{font-size:clamp(26px,3vw,32px)}
+@media (max-width:960px){.show,.show.wide{grid-template-columns:1fr;gap:28px}.show.flip .copy{order:0}}
+.show .tag{font-size:14px;font-weight:600;color:#7FB8E6}
+.show h3{font-size:clamp(26px,3vw,32px);margin-top:8px}
 .show .copy p{margin-top:14px;font-size:17.5px}
 .show .ticks{margin-top:20px;color:var(--white);font-size:16.5px}
 .show .ticks li::before{background:#7FB8E6}
 .mock{background:var(--white);color:var(--ink);border-radius:8px;box-shadow:0 24px 50px -20px rgba(0,0,0,.55);overflow:hidden;font-size:14px}
-.mock .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mock .top{display:flex;align-items:center;justify-content:space-between;gap:4px 12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .mock .top b{font:600 16px/1.2 var(--sans);color:var(--black)}
 .mock .top span{font-size:13px;color:var(--gray)}
 .mgrid{overflow-x:auto}
-.mgrid table{border-collapse:collapse;width:100%;min-width:420px}
-.mgrid th,.mgrid td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
-.mgrid th{font-weight:600;font-size:12.5px;color:var(--gray);background:var(--tint)}
+.mgrid table{border-collapse:collapse;width:100%;min-width:480px}
+.mgrid th,.mgrid td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.mgrid th{font-weight:600;font-size:12px;color:var(--gray);background:var(--tint);line-height:1.25;white-space:normal}
 .mgrid th:first-child,.mgrid td:first-child{text-align:left;font-weight:600;color:var(--black)}
-.cell{display:inline-block;font-style:normal;min-width:74px;padding:3px 8px;border-radius:999px;font-size:12.5px;font-weight:600}
+.mgrid td:first-child small{display:block;font-weight:400;font-size:12px;color:var(--gray)}
+.cell{display:inline-block;font-style:normal;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:600}
 .c-ok{background:#E3F1E6;color:#1E5E2E}
 .c-due{background:#FFF1D6;color:#7A4A00}
 .c-gap{background:#FDE4E1;color:#8E2418}
 .c-na{background:var(--tint);color:#777}
-.legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:12px 16px;font-size:12.5px;color:var(--gray)}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
-@media (max-width:560px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
-.sheet{background:var(--white);border-radius:6px;overflow:hidden;font:12px/1.3 ui-monospace,Menlo,monospace;color:#333;box-shadow:0 16px 36px -18px rgba(0,0,0,.6)}
-.sheet .fn{background:#2E7D4F;color:#fff;padding:7px 10px;font:600 12.5px/1.2 var(--sans)}
-.sheet table{border-collapse:collapse;width:100%}
-.sheet td{border:1px solid #DDD;padding:5px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
-.sheet tr:first-child td{background:#F1F1F1;color:#888;text-align:center}
-.sheet .dup{background:#FFF4C2}
-.sheet .bad{color:#B3261E}
-.arrow{color:#7FB8E6;width:34px;height:34px}
-.rec{padding:12px 14px;display:grid;gap:10px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mfoot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px}
 .kpi{background:var(--blue-wash);border-radius:6px;padding:8px 10px}
 .kpi b{display:block;font:600 20px/1.1 var(--serif);color:var(--blue-ink)}
-.kpi span{font-size:12px;overflow-wrap:anywhere;color:var(--gray)}
-.rrow{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+.kpi span{font-size:12px;color:var(--gray);line-height:1.3;display:block}
+.before{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.08);border:1px dashed rgba(255,255,255,.3);border-radius:6px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+.before .xl{flex:none;width:34px;height:34px;border-radius:5px;background:#2E7D4F;color:#fff;display:grid;place-items:center;font:700 15px/1 var(--sans)}
+.before b{color:var(--white);display:block;font-weight:600}
+.roles{display:flex;gap:6px;padding:10px 12px 0;flex-wrap:wrap}
+.roles button{font:600 14px/1 var(--sans);min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink);cursor:pointer}
+.roles button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.rview{padding:12px 16px 14px}
+.rview[hidden]{display:none}
+.rview .who{font-size:13px;color:var(--gray)}
+.rview .mfoot{padding:10px 0}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:10px;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:14px}
 .rrow b{font-weight:600;color:var(--black)}
-.rrow em{font-style:normal;font-size:12px;color:var(--gray)}
-.sample{margin-top:40px;font-size:14px;color:#9DBBD3}
+.rrow b small{display:block;font-weight:400;font-size:12px;color:var(--gray)}
+.meter{height:8px;border-radius:4px;background:var(--tint);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--blue)}
+.rrow em{font-style:normal;font-weight:600;text-align:right;color:var(--blue-ink)}
+.sfcta{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;background:rgba(255,255,255,.06);border-radius:8px;padding:24px 28px}
+.sfcta p{font:600 22px/1.3 var(--serif);color:var(--white);max-width:32em}
+.sfcta .btn{background:var(--white);color:var(--blue-ink)}
+.sfcta .btn:hover{background:#D9E7F2}
+.sample{margin-top:20px;font-size:14px;color:#9DBBD3}
 
 /* process */
 .steps{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:step;position:relative}
@@ -370,70 +381,90 @@ footer .flogo .word{font:600 10px/1 var(--sans);letter-spacing:.34em;color:var(-
   <section class="sf" id="salesforce" aria-labelledby="sf-h">
     <div class="wrap">
       <p class="eyebrow">Salesforce in practice</p>
-      <h2 id="sf-h">Two kinds of problems we solve in Salesforce</h2>
-      <p class="lede">Most of our Salesforce work starts with a spreadsheet someone is tired of keeping up, or a team in the field that can't see what's going on. Here's what that looks like when we're done.</p>
+      <h2 id="sf-h">Your Excel tracker, rebuilt in Salesforce</h2>
+      <p class="lede">Every growing team has one: the spreadsheet that quietly runs the business. It lives in someone's inbox, breaks when two people edit it, and shows everyone everything or no one anything. We rebuild it in Salesforce, where the numbers are live, the screens fit the people using them, and each person sees exactly what their role allows.</p>
 
-      <div class="show">
+      <div class="pillars">
+        <div class="pillar"><h3>See it as it happens</h3><p>Dashboards update the moment someone saves, not when someone remembers to email the file on Monday.</p></div>
+        <div class="pillar"><h3>Easy for the people doing the work</h3><p>A few taps on a phone in place of forty columns on a laptop, with picklists so entries come in clean.</p></div>
+        <div class="pillar"><h3>The right view for every role</h3><p>Reps see their accounts, managers see their team, leadership sees it all, following your organization's own hierarchy.</p></div>
+      </div>
+
+      <div class="show wide">
         <div class="copy">
-          <h3>A live grid of what's where</h3>
-          <p>When you track which products, programs, or displays belong at which locations, the answer usually lives in a spreadsheet that's out of date by Tuesday. We build that grid inside Salesforce, so the people at each location update it from their phone and everyone sees the same picture.</p>
+          <p class="tag">Example: a specialty coffee roaster</p>
+          <h3>A shelf tracker the sales team actually keeps up</h3>
+          <p>A regional roaster sells five coffees into 140 grocery and co-op stores. Shelf placement lived in a master workbook with a tab per rep, so nobody knew which stores were out of stock until a buyer called.</p>
+          <p>Now each rep updates a store from the aisle in under a minute. Every out-of-stock opens a follow-up task, and distribution is tracked by store, coffee, and territory.</p>
           <ul class="ticks">
-            <li>Every location against every item, with a clear status in each cell</li>
-            <li>Updated on the spot from the Salesforce mobile app</li>
-            <li>Gaps flagged automatically, with tasks sent to the right person</li>
-            <li>Roll-ups by region, owner, or item for managers</li>
+            <li>Store-by-product grid, updated from the Salesforce mobile app</li>
+            <li>Out-of-stocks turn into tasks for the right rep automatically</li>
+            <li>Distribution percentage by territory, live</li>
           </ul>
         </div>
-        <div class="mock" role="img" aria-label="Illustration of a grid in Salesforce: four locations down the side, four item groups across the top, each cell marked In place, Due, Missing, or Not carried">
-          <div class="top"><b>Location grid · North region</b><span>Updated 9:42 AM from mobile</span></div>
+        <div class="mock" role="img" aria-label="Sample shelf placement grid in Salesforce: five stores down the side, five coffees across the top, each cell marked On shelf, Out of stock, Reset pending, or Not listed, with distribution at 84 percent">
+          <div class="top"><b>Shelf placement · Central KY</b><span>Dana Ruiz · updated 9:42 AM from mobile</span></div>
           <div class="mgrid"><table>
-            <tr><th>Location</th><th>Core items</th><th>Featured</th><th>Seasonal</th><th>New items</th></tr>
-            <tr><td>Location 104</td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-due">Due Fri</i></td><td><i class="cell c-ok">In place</i></td></tr>
-            <tr><td>Location 117</td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-gap">Missing</i></td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-na">Not carried</i></td></tr>
-            <tr><td>Location 122</td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-due">Due Mon</i></td></tr>
-            <tr><td>Location 130</td><td><i class="cell c-gap">Missing</i></td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-due">Due Fri</i></td><td><i class="cell c-ok">In place</i></td></tr>
+            <tr><th>Store</th><th>House Blend</th><th>Dark Roast</th><th>Decaf</th><th>Cold Brew</th><th>Holiday</th></tr>
+            <tr><td>Hilltop Co-op<small>Lexington</small></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-gap">Out of stock</i></td><td><i class="cell c-ok">On shelf</i></td></tr>
+            <tr><td>Market on Main #3<small>Frankfort</small></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-na">Not listed</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-due">Reset 12/22</i></td></tr>
+            <tr><td>Greenway Grocery<small>Georgetown</small></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-gap">Out of stock</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td></tr>
+            <tr><td>Corner Pantry<small>Versailles</small></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-na">Not listed</i></td><td><i class="cell c-na">Not listed</i></td><td><i class="cell c-ok">On shelf</i></td></tr>
+            <tr><td>Hilltop Co-op<small>Richmond</small></td><td><i class="cell c-gap">Out of stock</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-due">Reset 12/22</i></td></tr>
           </table></div>
-          <div class="legend"><span>2 gaps · tasks assigned</span><span>3 due this week</span><span>Coverage 81%</span></div>
+          <div class="mfoot"><div class="kpi"><b>84%</b><span>Distribution, my 18 stores</span></div><div class="kpi"><b>3</b><span>Out of stock, tasks opened</span></div><div class="kpi"><b>2</b><span>Resets this week</span></div></div>
         </div>
       </div>
 
       <div class="show flip">
         <div class="copy">
-          <h3>From the shared spreadsheet to Salesforce</h3>
-          <p>A workbook passed around by email works until two people edit it the same day. We move that process into Salesforce: the data gets cleaned up once, rules keep it clean, and the reports people used to build by hand update themselves.</p>
+          <p class="tag">Same roaster, three roles</p>
+          <h3>One source of truth, the right slice for each person</h3>
+          <p>The old workbook went out to everyone, every week, with every number in it. In Salesforce there's one set of records, and the role hierarchy decides who sees which rows. Nobody keeps their own copy, and nothing goes out of date.</p>
           <ul class="ticks">
-            <li>One-time import with duplicates merged and bad values fixed</li>
-            <li>Required fields and picklists so new entries stay consistent</li>
-            <li>Flows that do the copy-paste steps for you</li>
-            <li>Dashboards in place of the weekly emailed file, with an Excel export still a click away</li>
+            <li>Reps see only their stores</li>
+            <li>Managers see their team side by side</li>
+            <li>Leadership sees every region, with no file to request</li>
+            <li>Sharing follows your org chart, so access changes when people do</li>
           </ul>
         </div>
-        <div class="flow" role="img" aria-label="Illustration: a cluttered spreadsheet with duplicate and invalid rows, an arrow, then a clean Salesforce view with three summary numbers and tidy records">
-          <div class="sheet">
-            <div class="fn">tracker_v7_FINAL (2).xlsx</div>
-            <table>
-              <tr><td></td><td>A</td><td>B</td><td>C</td></tr>
-              <tr><td>2</td><td>Acme Supply</td><td>Jan</td><td>Open</td></tr>
-              <tr class="dup"><td>3</td><td>ACME Supply Co</td><td>Jan</td><td>open</td></tr>
-              <tr><td>4</td><td>Bluegrass Co-op</td><td class="bad">#REF!</td><td>Done</td></tr>
-              <tr><td>5</td><td>Riverside</td><td>??</td><td></td></tr>
-              <tr class="dup"><td>6</td><td>Riverside Inc.</td><td>Feb</td><td>Opn</td></tr>
-            </table>
-          </div>
-          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        <div>
+          <div class="before"><span class="xl" aria-hidden="true">X</span><div><b>Before: Shelf_Tracker_MASTER_v12.xlsx</b>9 tabs, 140 stores, emailed every Monday to 11 people</div></div>
           <div class="mock">
-            <div class="top"><b>Accounts dashboard</b><span>Live</span></div>
-            <div class="rec">
-              <div class="kpis"><div class="kpi"><b>3</b><span>Total</span></div><div class="kpi"><b>2</b><span>Open</span></div><div class="kpi"><b>0</b><span>Dupes</span></div></div>
-              <div class="rrow"><b>Acme Supply</b><em>Open · Jan</em></div>
-              <div class="rrow"><b>Bluegrass Co-op</b><em>Done · Jan</em></div>
-              <div class="rrow"><b>Riverside</b><em>Open · Feb</em></div>
+            <div class="top"><b>Distribution dashboard</b><span>Live in Salesforce</span></div>
+            <div class="roles" role="tablist" aria-label="View as">
+              <button role="tab" id="rt-rep" aria-selected="true" aria-controls="rv-rep">Sales rep</button>
+              <button role="tab" id="rt-mgr" aria-selected="false" aria-controls="rv-mgr" tabindex="-1">Regional manager</button>
+              <button role="tab" id="rt-vp" aria-selected="false" aria-controls="rv-vp" tabindex="-1">VP of Sales</button>
+            </div>
+            <div class="rview" role="tabpanel" id="rv-rep" aria-labelledby="rt-rep">
+              <p class="who">Dana Ruiz sees her 18 stores</p>
+              <div class="mfoot"><div class="kpi"><b>18</b><span>Stores</span></div><div class="kpi"><b>84%</b><span>Distribution</span></div><div class="kpi"><b>3</b><span>Out of stock</span></div></div>
+              <div class="rrow"><b>Hilltop Co-op<small>Lexington</small></b><span class="meter"><i style="width:80%"></i></span><em>80%</em></div>
+              <div class="rrow"><b>Greenway Grocery<small>Georgetown</small></b><span class="meter"><i style="width:80%"></i></span><em>80%</em></div>
+              <div class="rrow"><b>Market on Main #3<small>Frankfort</small></b><span class="meter"><i style="width:100%"></i></span><em>100%</em></div>
+            </div>
+            <div class="rview" role="tabpanel" id="rv-mgr" aria-labelledby="rt-mgr" hidden>
+              <p class="who">The Central KY manager sees her three reps</p>
+              <div class="mfoot"><div class="kpi"><b>52</b><span>Stores</span></div><div class="kpi"><b>84%</b><span>Distribution</span></div><div class="kpi"><b>9</b><span>Out of stock</span></div></div>
+              <div class="rrow"><b>Marcus Hale<small>17 stores</small></b><span class="meter"><i style="width:91%"></i></span><em>91%</em></div>
+              <div class="rrow"><b>Dana Ruiz<small>18 stores</small></b><span class="meter"><i style="width:84%"></i></span><em>84%</em></div>
+              <div class="rrow"><b>Priya Shah<small>17 stores</small></b><span class="meter"><i style="width:77%"></i></span><em>77%</em></div>
+            </div>
+            <div class="rview" role="tabpanel" id="rv-vp" aria-labelledby="rt-vp" hidden>
+              <p class="who">The VP sees every region</p>
+              <div class="mfoot"><div class="kpi"><b>140</b><span>Stores</span></div><div class="kpi"><b>83%</b><span>Distribution</span></div><div class="kpi"><b>27</b><span>Out of stock</span></div></div>
+              <div class="rrow"><b>Louisville Metro<small>41 stores</small></b><span class="meter"><i style="width:88%"></i></span><em>88%</em></div>
+              <div class="rrow"><b>Central KY<small>52 stores</small></b><span class="meter"><i style="width:84%"></i></span><em>84%</em></div>
+              <div class="rrow"><b>Northern KY<small>29 stores</small></b><span class="meter"><i style="width:79%"></i></span><em>79%</em></div>
+              <div class="rrow"><b>Southern Indiana<small>18 stores</small></b><span class="meter"><i style="width:72%"></i></span><em>72%</em></div>
             </div>
           </div>
         </div>
       </div>
 
-      <p class="sample">Illustrations use sample data, not client records.</p>
+      <div class="sfcta"><p>Have a tracker like this? Send it to us, and we'll show you what it looks like in Salesforce.</p><a class="btn" href="#contact">Start a project</a></div>
+      <p class="sample">Sample scenario. The roaster, stores, people, and numbers are made up for illustration.</p>
     </div>
   </section>
 
@@ -653,5 +684,15 @@ document.getElementById("yr").textContent=new Date().getFullYear();
 })();
 </script>
 
+<script>
+{
+  const tabs=[...document.querySelectorAll('.roles [role=tab]')];
+  const pick=t=>{tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on})};
+  tabs.forEach((b,i)=>{
+    b.addEventListener('click',()=>pick(b));
+    b.addEventListener('keydown',e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus();e.preventDefault()});
+  });
+}
+</script>
 </body>
 </html>
