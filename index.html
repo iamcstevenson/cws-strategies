@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CWS Strategies | Web Design, Apple Apps &amp; Salesforce Administrator</title>
+<meta name="claude:search" content="Preview of the CWS Strategies one-page website with a new Salesforce in practice section. It shows two illustrated examples, a location-by-item status grid and a spreadsheet-to-Salesforce cleanup, on a deep blue band between Services and Work.">
 <meta name="description" content="CWS Strategies is a woman-owned Kentucky firm building websites, iPhone, iPad and Mac apps, and Salesforce Administrator support for small businesses and nonprofits.">
 <meta property="og:title" content="CWS Strategies">
 <meta property="og:description" content="Websites, Apple apps, and Salesforce Administrator support, built for small teams.">
@@ -137,6 +138,55 @@ section h2{font-size:clamp(32px,4vw,44px);margin-top:12px}
 .savings{margin-top:28px;display:flex;gap:16px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:6px;padding:20px 22px;max-width:760px}
 .savings p{font-size:17px}
 
+/* salesforce capabilities (preview) */
+.sf{background:var(--blue-ink);color:#D9E7F2}
+.sf h2,.sf h3{color:var(--white)}
+.sf .eyebrow{color:#7FB8E6}
+.sf .lede{color:#D9E7F2}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;align-items:center;margin-top:56px;padding-top:56px;border-top:1px solid rgba(255,255,255,.14)}
+.show:first-of-type{border-top:0;padding-top:0}
+.show.flip{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.show.flip .copy{order:2}
+@media (max-width:900px){.show,.show.flip{grid-template-columns:1fr;gap:28px}.show.flip .copy{order:0}}
+.show h3{font-size:clamp(26px,3vw,32px)}
+.show .copy p{margin-top:14px;font-size:17.5px}
+.show .ticks{margin-top:20px;color:var(--white);font-size:16.5px}
+.show .ticks li::before{background:#7FB8E6}
+.mock{background:var(--white);color:var(--ink);border-radius:8px;box-shadow:0 24px 50px -20px rgba(0,0,0,.55);overflow:hidden;font-size:14px}
+.mock .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.mock .top b{font:600 16px/1.2 var(--sans);color:var(--black)}
+.mock .top span{font-size:13px;color:var(--gray)}
+.mgrid{overflow-x:auto}
+.mgrid table{border-collapse:collapse;width:100%;min-width:420px}
+.mgrid th,.mgrid td{padding:9px 10px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+.mgrid th{font-weight:600;font-size:12.5px;color:var(--gray);background:var(--tint)}
+.mgrid th:first-child,.mgrid td:first-child{text-align:left;font-weight:600;color:var(--black)}
+.cell{display:inline-block;font-style:normal;min-width:74px;padding:3px 8px;border-radius:999px;font-size:12.5px;font-weight:600}
+.c-ok{background:#E3F1E6;color:#1E5E2E}
+.c-due{background:#FFF1D6;color:#7A4A00}
+.c-gap{background:#FDE4E1;color:#8E2418}
+.c-na{background:var(--tint);color:#777}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:12px 16px;font-size:12.5px;color:var(--gray)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:560px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+.sheet{background:var(--white);border-radius:6px;overflow:hidden;font:12px/1.3 ui-monospace,Menlo,monospace;color:#333;box-shadow:0 16px 36px -18px rgba(0,0,0,.6)}
+.sheet .fn{background:#2E7D4F;color:#fff;padding:7px 10px;font:600 12.5px/1.2 var(--sans)}
+.sheet table{border-collapse:collapse;width:100%}
+.sheet td{border:1px solid #DDD;padding:5px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
+.sheet tr:first-child td{background:#F1F1F1;color:#888;text-align:center}
+.sheet .dup{background:#FFF4C2}
+.sheet .bad{color:#B3261E}
+.arrow{color:#7FB8E6;width:34px;height:34px}
+.rec{padding:12px 14px;display:grid;gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kpi{background:var(--blue-wash);border-radius:6px;padding:8px 10px}
+.kpi b{display:block;font:600 20px/1.1 var(--serif);color:var(--blue-ink)}
+.kpi span{font-size:12px;overflow-wrap:anywhere;color:var(--gray)}
+.rrow{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+.rrow b{font-weight:600;color:var(--black)}
+.rrow em{font-style:normal;font-size:12px;color:var(--gray)}
+.sample{margin-top:40px;font-size:14px;color:#9DBBD3}
+
 /* process */
 .steps{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:step;position:relative}
 .steps::before{content:"";position:absolute;top:22px;left:22px;right:calc((100% - 72px)/4 - 23px);height:2px;background:linear-gradient(90deg,var(--blue),var(--blue-ink))}
@@ -232,7 +282,7 @@ footer .flogo .word{font:600 10px/1 var(--sans);letter-spacing:.34em;color:var(-
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="CWS Strategies, home"><span class="mark">CWS</span><span class="div" aria-hidden="true"></span><span class="word">STRATEGIES</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a>
+      <a href="#services">Services</a><a href="#salesforce">Salesforce</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a>
       <a class="cta" href="#contact">Start a project</a>
     </nav>
     <button class="menu-btn" id="menu-open" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
@@ -243,7 +293,7 @@ footer .flogo .word{font:600 10px/1 var(--sans);letter-spacing:.34em;color:var(-
 <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu">
   <button class="close" id="menu-close" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <nav aria-label="Mobile">
-    <a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a>
+    <a href="#services">Services</a><a href="#salesforce">Salesforce</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a>
     <a class="cta" href="#contact">Start a project</a>
   </nav>
 </div>
@@ -312,9 +362,79 @@ footer .flogo .word{font:600 10px/1 var(--sans);letter-spacing:.34em;color:var(-
             <li>Clean data and reports you can actually trust</li>
             <li>Setup and support for Nonprofit Cloud and small business editions</li>
           </ul>
-          <p class="callout">Plain-English support, with training for your team.</p>
+          <p class="callout">Plain-English support, with training for your team. <a href="#salesforce">See examples</a></p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="sf" id="salesforce" aria-labelledby="sf-h">
+    <div class="wrap">
+      <p class="eyebrow">Salesforce in practice</p>
+      <h2 id="sf-h">Two kinds of problems we solve in Salesforce</h2>
+      <p class="lede">Most of our Salesforce work starts with a spreadsheet someone is tired of keeping up, or a team in the field that can't see what's going on. Here's what that looks like when we're done.</p>
+
+      <div class="show">
+        <div class="copy">
+          <h3>A live grid of what's where</h3>
+          <p>When you track which products, programs, or displays belong at which locations, the answer usually lives in a spreadsheet that's out of date by Tuesday. We build that grid inside Salesforce, so the people at each location update it from their phone and everyone sees the same picture.</p>
+          <ul class="ticks">
+            <li>Every location against every item, with a clear status in each cell</li>
+            <li>Updated on the spot from the Salesforce mobile app</li>
+            <li>Gaps flagged automatically, with tasks sent to the right person</li>
+            <li>Roll-ups by region, owner, or item for managers</li>
+          </ul>
+        </div>
+        <div class="mock" role="img" aria-label="Illustration of a grid in Salesforce: four locations down the side, four item groups across the top, each cell marked In place, Due, Missing, or Not carried">
+          <div class="top"><b>Location grid · North region</b><span>Updated 9:42 AM from mobile</span></div>
+          <div class="mgrid"><table>
+            <tr><th>Location</th><th>Core items</th><th>Featured</th><th>Seasonal</th><th>New items</th></tr>
+            <tr><td>Location 104</td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-due">Due Fri</i></td><td><i class="cell c-ok">In place</i></td></tr>
+            <tr><td>Location 117</td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-gap">Missing</i></td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-na">Not carried</i></td></tr>
+            <tr><td>Location 122</td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-due">Due Mon</i></td></tr>
+            <tr><td>Location 130</td><td><i class="cell c-gap">Missing</i></td><td><i class="cell c-ok">In place</i></td><td><i class="cell c-due">Due Fri</i></td><td><i class="cell c-ok">In place</i></td></tr>
+          </table></div>
+          <div class="legend"><span>2 gaps · tasks assigned</span><span>3 due this week</span><span>Coverage 81%</span></div>
+        </div>
+      </div>
+
+      <div class="show flip">
+        <div class="copy">
+          <h3>From the shared spreadsheet to Salesforce</h3>
+          <p>A workbook passed around by email works until two people edit it the same day. We move that process into Salesforce: the data gets cleaned up once, rules keep it clean, and the reports people used to build by hand update themselves.</p>
+          <ul class="ticks">
+            <li>One-time import with duplicates merged and bad values fixed</li>
+            <li>Required fields and picklists so new entries stay consistent</li>
+            <li>Flows that do the copy-paste steps for you</li>
+            <li>Dashboards in place of the weekly emailed file, with an Excel export still a click away</li>
+          </ul>
+        </div>
+        <div class="flow" role="img" aria-label="Illustration: a cluttered spreadsheet with duplicate and invalid rows, an arrow, then a clean Salesforce view with three summary numbers and tidy records">
+          <div class="sheet">
+            <div class="fn">tracker_v7_FINAL (2).xlsx</div>
+            <table>
+              <tr><td></td><td>A</td><td>B</td><td>C</td></tr>
+              <tr><td>2</td><td>Acme Supply</td><td>Jan</td><td>Open</td></tr>
+              <tr class="dup"><td>3</td><td>ACME Supply Co</td><td>Jan</td><td>open</td></tr>
+              <tr><td>4</td><td>Bluegrass Co-op</td><td class="bad">#REF!</td><td>Done</td></tr>
+              <tr><td>5</td><td>Riverside</td><td>??</td><td></td></tr>
+              <tr class="dup"><td>6</td><td>Riverside Inc.</td><td>Feb</td><td>Opn</td></tr>
+            </table>
+          </div>
+          <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          <div class="mock">
+            <div class="top"><b>Accounts dashboard</b><span>Live</span></div>
+            <div class="rec">
+              <div class="kpis"><div class="kpi"><b>3</b><span>Total</span></div><div class="kpi"><b>2</b><span>Open</span></div><div class="kpi"><b>0</b><span>Dupes</span></div></div>
+              <div class="rrow"><b>Acme Supply</b><em>Open · Jan</em></div>
+              <div class="rrow"><b>Bluegrass Co-op</b><em>Done · Jan</em></div>
+              <div class="rrow"><b>Riverside</b><em>Open · Feb</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="sample">Illustrations use sample data, not client records.</p>
     </div>
   </section>
 
