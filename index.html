@@ -174,6 +174,21 @@ header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var
 .kpi { background: var(--color-paper-2); border-radius: var(--radius-card); padding: var(--space-xs) var(--space-sm); }
 .kpi b { display: block; font: 600 1.25rem/1.1 var(--font-display); color: var(--color-paper-3); font-variant-numeric: tabular-nums; }
 .kpi span { font-size: 0.75rem; color: var(--color-muted); line-height: 1.3; display: block; }
+.mstats { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-sm); padding: var(--space-sm) var(--space-md) 0; }
+.chart { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-xs) var(--space-sm) var(--space-sm); }
+.chart h4 { margin: 0; font: 500 0.75rem/1.3 var(--font-body); color: var(--color-muted); }
+.chart h4 b { font-weight: 500; color: var(--color-ok-ink); }
+.cols { display: flex; align-items: flex-end; gap: 6px; height: 92px; margin-top: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.cols i { flex: 1; background: color-mix(in oklab, var(--color-accent) 35%, var(--color-paper)); border-radius: 3px 3px 0 0; position: relative; }
+.cols i:last-child { background: var(--color-accent); }
+.cols i span { position: absolute; top: -1.35em; left: 50%; transform: translateX(-50%); font-size: 0.6875rem; font-style: normal; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.cols i:last-child span { color: var(--color-ink); font-weight: 600; }
+.axis { display: flex; justify-content: space-between; font-size: 0.6875rem; color: var(--color-muted); margin-top: 4px; }
+.hbars { margin-top: var(--space-xs); display: grid; gap: 7px; }
+.hbar { display: grid; grid-template-columns: 82px minmax(0, 1fr) 18px; white-space: nowrap; gap: var(--space-xs); align-items: center; font-size: 0.75rem; }
+.hbar .meter i { background: var(--color-gap-ink); opacity: 0.75; }
+.hbar em { font-style: normal; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 40rem) { .mstats { grid-template-columns: minmax(0, 1fr); } }
 .before { display: flex; gap: var(--space-sm); align-items: center; background: var(--color-deep-wash); border: var(--rule-hair) dashed var(--color-deep-line); border-radius: 6px; padding: var(--space-sm) var(--space-md); margin-bottom: var(--space-md); font-size: var(--text-sm); }
 .before .xl { flex: none; width: 34px; height: 34px; border-radius: 5px; background: var(--color-xl); color: var(--color-on-deep); display: grid; place-items: center; font: 500 0.9375rem/1 var(--font-body); }
 .before b { color: var(--color-on-deep); display: block; font-weight: 500; }
@@ -369,9 +384,9 @@ footer a:focus-visible { outline-color: var(--color-sky); }
 
       <div class="show wide">
         <div class="copy">
-          <h3>A shelf tracker the sales team actually keeps up</h3>
+          <h3>A Merchandising Grid with Insights/Analytics</h3>
           <p class="tag">Example: a specialty coffee roaster</p>
-          <p>A regional roaster sells five coffees into 140 grocery and co-op stores. Shelf placement lived in a master workbook with a tab per rep, so nobody knew which stores were out of stock until a buyer called.</p>
+          <p>A regional roaster sells five coffees into 140 grocery and co-op stores. Shelf placement lived in a master workbook with a tab per rep, so nobody knew which stores were out of stock until a buyer called. We replaced it with a Merchandising Grid in Salesforce, with insights and analytics built in.</p>
           <p>Now each rep updates a store from the aisle in under a minute. Every out-of-stock opens a follow-up task, and distribution is tracked by store, coffee, and territory.</p>
           <ul class="ticks">
             <li>Store-by-product grid, updated from the Salesforce mobile app</li>
@@ -379,8 +394,8 @@ footer a:focus-visible { outline-color: var(--color-sky); }
             <li>Distribution percentage by territory, live</li>
           </ul>
         </div>
-        <div class="mock" role="img" aria-label="Sample shelf placement grid in Salesforce: five stores down the side, five coffees across the top, each cell marked On shelf, Out of stock, Reset pending, or Not listed, with distribution at 84 percent">
-          <div class="top"><b>Shelf placement, Central KY</b><span>Dana Ruiz, updated 9:42 AM from mobile</span></div>
+        <div class="mock" role="img" aria-label="Sample Merchandising Grid in Salesforce: five stores down the side, five coffees across the top, each cell marked On shelf, Out of stock, Reset pending, or Not listed. Below it, analytics: distribution rising from 76 to 84 percent over eight weeks, and out-of-stocks by coffee, led by Cold Brew with 9 of 27.">
+          <div class="top"><b>Merchandising Grid, Central KY</b><span>Dana Ruiz, updated 9:42 AM from mobile</span></div>
           <div class="mgrid"><table>
             <tr><th>Store</th><th>House Blend</th><th>Dark Roast</th><th>Decaf</th><th>Cold Brew</th><th>Holiday</th></tr>
             <tr><td>Hilltop Co-op<small>Lexington</small></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-gap">Out of stock</i></td><td><i class="cell c-ok">On shelf</i></td></tr>
@@ -389,6 +404,10 @@ footer a:focus-visible { outline-color: var(--color-sky); }
             <tr><td>Corner Pantry<small>Versailles</small></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-na">Not listed</i></td><td><i class="cell c-na">Not listed</i></td><td><i class="cell c-ok">On shelf</i></td></tr>
             <tr><td>Hilltop Co-op<small>Richmond</small></td><td><i class="cell c-gap">Out of stock</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-ok">On shelf</i></td><td><i class="cell c-due">Reset 12/22</i></td></tr>
           </table></div>
+          <div class="mstats">
+            <div class="chart"><h4>Distribution, last 8 weeks <b>+8 pts</b></h4><div class="cols"><i style="height:53%"><span>76</span></i><i style="height:56%"><span>77</span></i><i style="height:63%"><span>79</span></i><i style="height:60%"><span>78</span></i><i style="height:70%"><span>81</span></i><i style="height:73%"><span>82</span></i><i style="height:76%"><span>83</span></i><i style="height:80%"><span>84</span></i></div><div class="axis"><span>Oct 26</span><span>Dec 14</span></div></div>
+            <div class="chart"><h4>Out-of-stocks by coffee, all regions</h4><div class="hbars"><div class="hbar"><span>Cold Brew</span><span class="meter"><i style="width:100%"></i></span><em>9</em></div><div class="hbar"><span>Dark Roast</span><span class="meter"><i style="width:66%"></i></span><em>6</em></div><div class="hbar"><span>Holiday</span><span class="meter"><i style="width:55%"></i></span><em>5</em></div><div class="hbar"><span>House Blend</span><span class="meter"><i style="width:44%"></i></span><em>4</em></div><div class="hbar"><span>Decaf</span><span class="meter"><i style="width:33%"></i></span><em>3</em></div></div></div>
+          </div>
           <div class="mfoot"><div class="kpi"><b>84%</b><span>Distribution, my 18 stores</span></div><div class="kpi"><b>3</b><span>Out of stock, tasks opened</span></div><div class="kpi"><b>2</b><span>Resets this week</span></div></div>
         </div>
       </div>
@@ -408,7 +427,7 @@ footer a:focus-visible { outline-color: var(--color-sky); }
         <div>
           <div class="before"><span class="xl" aria-hidden="true">X</span><div><b>Before: Shelf_Tracker_MASTER_v12.xlsx</b>9 tabs, 140 stores, emailed every Monday to 11 people</div></div>
           <div class="mock">
-            <div class="top"><b>Distribution dashboard</b><span>Live in Salesforce</span></div>
+            <div class="top"><b>Insights &amp; analytics</b><span>Live in Salesforce</span></div>
             <div class="roles" role="tablist" aria-label="View as">
               <button role="tab" id="rt-rep" aria-selected="true" aria-controls="rv-rep">Sales rep</button>
               <button role="tab" id="rt-mgr" aria-selected="false" aria-controls="rv-mgr" tabindex="-1">Regional manager</button>
@@ -449,7 +468,7 @@ footer a:focus-visible { outline-color: var(--color-sky); }
     <div class="wrap">
       <div class="head">
         <h2 id="work-h">Recent work</h2>
-        <p>A nonprofit site we maintain, two apps on the App Store, and three we’re building now.</p>
+        <p>A nonprofit site we maintain, a first website for a local café, two apps on the App Store, and three more apps we’re building now.</p>
       </div>
       <div class="group">
         <h3 class="gh">Websites</h3>
@@ -458,6 +477,11 @@ footer a:focus-visible { outline-color: var(--color-sky); }
           <div class="id"><h3>Civics Alive Kentucky</h3><p class="kind">Website</p><a class="go" href="https://civicsalivekentucky.org" rel="noopener">Visit the site</a></div>
           <dl class="case"><div><dt>Challenge</dt><dd>A nonprofit with no website of its own and a handoff project to finish, with no one in-house to build or maintain it.</dd></div><div><dt>Solution</dt><dd>A full build on modern WordPress, with layouts for video and quotes and online giving through Givebutter.</dd></div><div><dt>Result</dt><dd>A site they’re proud to share. We maintain it and guide their team, so they can stay focused on their mission.</dd></div></dl>
           <figure class="thumb"><img src="img/civics-alive-kentucky.webp" width="400" height="867" loading="lazy" decoding="async" alt="Civics Alive Kentucky’s home page on a phone: the headline &quot;Knowledge they carry home.&quot; with See the program and Support the work buttons"></figure>
+        </article>
+        <article class="row">
+          <div class="id"><h3>Seven Elms Café</h3><p class="kind">Website &amp; customer database</p></div>
+          <dl class="case"><div><dt>Challenge</dt><dd>A neighborhood lunch café in Lexington with a Facebook page but no website, and no record of who its customers are or who asks about catering.</dd></div><div><dt>Solution</dt><dd>The café’s first website, with the menu, hours, and story, which the owners update each day with a quick email. Catering requests and customer details are captured on the site and saved to a new database, the first the business has had.</dd></div><div><dt>Status</dt><dd>In progress. A working preview is ready for the owners to review.</dd></div></dl>
+          <figure class="thumb"><img src="img/seven-elms-cafe.webp" width="400" height="867" loading="lazy" decoding="async" alt="Seven Elms Café’s home page on a phone: the Seven Elms name over a night sky with a crescent moon, today’s open hours, a See the menu button, and a photo of the purple storefront"></figure>
         </article>
         </div>
       </div>
