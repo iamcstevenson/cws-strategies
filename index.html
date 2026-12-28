@@ -19,7 +19,7 @@
 /* Hallmark · reworded "Websites, apps, and Salesforce, built for small teams." to "Websites, apps and Salesforce for small teams." · 58 names an eight-word h1 */
 /* Hallmark · reworded "Built by CWS Strategies" to "Recent work" · 54 turned the eyebrow into the heading */
 /* Hallmark · waive 44c · the hero visual is three phone screens standing on the band floor · the shelf of real app screens ends the band, and a taller band would only add empty blue above the headline */
-/* Work section · stacked rows became a card grid: featured client card, status badges, case text behind Read the story */
+/* Work section · stacked rows became a card grid: featured client card, status badges, case text behind Read the story · screenshots fill the whole picture area, cropped from the top */
 /* Hallmark · dropped the trust strip and the "Built with" chips · their promises live on in the service lines; the section was the page's loudest generated tell */
 @font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Work Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/work-sans-latin-400-normal.woff2) format("woff2")}
@@ -217,9 +217,8 @@ header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var
 .work { background: var(--color-paper-2); }
 .cards { margin-top: var(--space-2xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
 .card { display: flex; flex-direction: column; background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
-.card .shot { margin: 0; height: 240px; overflow: hidden; background: var(--color-paper-3); display: flex; justify-content: center; padding-top: var(--space-lg); }
-.card .shot img { width: 150px; height: auto; align-self: flex-start; border-radius: 16px 16px 0 0; }
-.card .shot.mac img { width: 190px; border-radius: 8px 8px 0 0; }
+.card .shot { margin: 0; height: 320px; position: relative; overflow: hidden; background: var(--color-paper-3); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.card .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .card .body { padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs); }
 .card h3 { font-size: var(--text-xl); }
 .card .kind { font-size: var(--text-sm); color: var(--color-muted); }
@@ -240,8 +239,7 @@ header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var
 .case dt { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); }
 .case dd { margin-top: var(--space-3xs); }
 .card.feature { grid-column: 1 / -1; flex-direction: row; }
-.card.feature .shot { flex: 0 0 42%; height: auto; min-height: 300px; }
-.card.feature .shot img { width: 190px; }
+.card.feature .shot { flex: 0 0 42%; height: auto; min-height: 380px; border-bottom: 0; border-right: var(--rule-hair) solid var(--color-rule); }
 .card.feature .body { flex: 1; padding: var(--space-xl); justify-content: center; }
 .card.feature h3 { font-size: var(--text-2xl); }
 .card.feature .sum { font-size: var(--text-lg); max-width: 34em; }
@@ -251,11 +249,9 @@ header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var
 @media (max-width: 40rem) {
   .cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
   .card.feature { flex-direction: column; }
-  .card.feature .shot { flex: none; min-height: 0; height: 240px; }
-  .card.feature .shot img { width: 150px; }
+  .card.feature .shot { flex: none; min-height: 0; height: 340px; border-right: 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
   .card.feature .body { padding: var(--space-lg); }
-  .card .shot { height: 200px; }
-  .card .shot img { width: 130px; }
+  .card .shot { height: 340px; }
 }
 
 /* process */
