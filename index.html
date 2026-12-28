@@ -179,11 +179,11 @@ header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var
 .chart { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-xs) var(--space-sm) var(--space-sm); }
 .chart h4 { margin: 0; font: 500 0.75rem/1.3 var(--font-body); color: var(--color-muted); }
 .chart h4 b { font-weight: 500; color: var(--color-ok-ink); }
-.cols { display: flex; align-items: flex-end; gap: 6px; height: 92px; margin-top: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
-.cols i { flex: 1; background: color-mix(in oklab, var(--color-accent) 35%, var(--color-paper)); border-radius: 3px 3px 0 0; position: relative; }
-.cols i:last-child { background: var(--color-accent); }
-.cols i span { position: absolute; top: -1.35em; left: 50%; transform: translateX(-50%); font-size: 0.6875rem; font-style: normal; color: var(--color-muted); font-variant-numeric: tabular-nums; }
-.cols i:last-child span { color: var(--color-ink); font-weight: 600; }
+.chart .cols { display: flex; align-items: flex-end; gap: 6px; height: 92px; margin-top: var(--space-xs); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.chart .cols i { flex: 1; background: color-mix(in oklab, var(--color-accent) 35%, var(--color-paper)); border-radius: 3px 3px 0 0; position: relative; }
+.chart .cols i:last-child { background: var(--color-accent); }
+.chart .cols i span { position: absolute; top: -1.35em; left: 50%; transform: translateX(-50%); font-size: 0.6875rem; font-style: normal; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.chart .cols i:last-child span { color: var(--color-ink); font-weight: 600; }
 .axis { display: flex; justify-content: space-between; font-size: 0.6875rem; color: var(--color-muted); margin-top: 4px; }
 .hbars { margin-top: var(--space-xs); display: grid; gap: 7px; }
 .hbar { display: grid; grid-template-columns: 82px minmax(0, 1fr) 18px; white-space: nowrap; gap: var(--space-xs); align-items: center; font-size: 0.75rem; }
@@ -519,7 +519,7 @@ footer a:focus-visible { outline-color: var(--color-sky); }
           </div>
         </article>
         <article class="card">
-          <figure class="shot"><img src="img/foqusd-read-along.webp" width="400" height="869" loading="lazy" decoding="async" alt="Foqusd’s Read Along mode: Pride and Prejudice on a dark page with the current word highlighted in red"></figure>
+          <figure class="shot"><img src="img/foqusd-card.webp" width="800" height="895" loading="lazy" decoding="async" alt="Foqusd’s Read Along mode: Pride and Prejudice on a dark page with the current word, minds, highlighted in red"></figure>
           <div class="body">
             <span class="badge live">On the App Store</span>
             <h3>Foqusd</h3>
@@ -551,7 +551,7 @@ footer a:focus-visible { outline-color: var(--color-sky); }
           </div>
         </article>
         <article class="card">
-          <figure class="shot mac"><img src="img/iscoreboard-scores.webp" width="380" height="590" loading="lazy" decoding="async" alt="iScoreboard on a Mac: today’s women’s college volleyball games, each row in the two teams' colors with records and start times"></figure>
+          <figure class="shot mac"><img src="img/iscoreboard-game.webp" width="760" height="592" loading="lazy" decoding="async" alt="iScoreboard on a Mac: a finished Pistons and Hawks game, 102 to 129, with the score by quarter and tabs for plays, box score and standings"></figure>
           <div class="body">
             <span class="badge">In development</span>
             <h3>iScoreboard</h3>
