@@ -19,6 +19,7 @@
 /* Hallmark · reworded "Websites, apps, and Salesforce, built for small teams." to "Websites, apps and Salesforce for small teams." · 58 names an eight-word h1 */
 /* Hallmark · reworded "Built by CWS Strategies" to "Recent work" · 54 turned the eyebrow into the heading */
 /* Hallmark · waive 44c · the hero visual is three phone screens standing on the band floor · the shelf of real app screens ends the band, and a taller band would only add empty blue above the headline */
+/* Work section · stacked rows became a card grid: featured client card, status badges, case text behind Read the story */
 /* Hallmark · dropped the trust strip and the "Built with" chips · their promises live on in the service lines; the section was the page's loudest generated tell */
 @font-face{font-family:"Source Serif 4";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-serif-4-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Work Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/work-sans-latin-400-normal.woff2) format("woff2")}
@@ -214,29 +215,47 @@ header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var
 
 /* work */
 .work { background: var(--color-paper-2); }
-.group { margin-top: var(--space-2xl); }
-.gh { font-size: var(--text-xl); }
-.gnote { margin-top: var(--space-2xs); color: var(--color-muted); }
-.rows { margin-top: var(--space-lg); }
-.row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr) 150px; gap: var(--gap-columns); align-items: start; padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule-2); }
-.row:last-child { border-bottom: var(--rule-hair) solid var(--color-rule-2); }
-.row h3 { font-size: var(--text-2xl); }
-.row .kind { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); }
-.row .go { white-space: nowrap; display: inline-block; margin-top: var(--space-md); font-weight: 500; }
-.row .go:hover { color: var(--color-accent); }
+.cards { margin-top: var(--space-2xl); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
+.card { display: flex; flex-direction: column; background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
+.card .shot { margin: 0; height: 240px; overflow: hidden; background: var(--color-paper-3); display: flex; justify-content: center; padding-top: var(--space-lg); }
+.card .shot img { width: 150px; height: auto; align-self: flex-start; border-radius: 16px 16px 0 0; }
+.card .shot.mac img { width: 190px; border-radius: 8px 8px 0 0; }
+.card .body { padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs); }
+.card h3 { font-size: var(--text-xl); }
+.card .kind { font-size: var(--text-sm); color: var(--color-muted); }
+.card .sum { color: var(--color-ink-2); }
+.card .go { align-self: flex-start; font-weight: 500; }
+.card .go:hover { color: var(--color-accent); }
+.badge { align-self: flex-start; font-size: var(--text-xs); font-weight: 500; line-height: 1; padding: 6px 10px; border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink-2); }
+.badge.live { background: var(--color-ok-bg); color: var(--color-ok-ink); }
+.badge.wip { background: var(--color-due-bg); color: var(--color-due-ink); }
+.story { margin-top: var(--space-xs); border-top: var(--rule-hair) solid var(--color-rule); padding-top: var(--space-sm); }
+.story summary { cursor: pointer; font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); list-style: none; display: inline-flex; align-items: center; gap: var(--space-2xs); }
+.story summary::-webkit-details-marker { display: none; }
+.story summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--dur-short) var(--ease-out); }
+.story[open] summary::after { transform: translateY(1px) rotate(-135deg); }
+.story summary:hover { color: var(--color-accent); }
+.story .case { margin-top: var(--space-sm); }
 .case { display: grid; gap: var(--space-sm); color: var(--color-ink-2); }
 .case dt { font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); }
 .case dd { margin-top: var(--space-3xs); }
-.thumb { margin: 0; height: 180px; overflow: hidden; border-radius: var(--radius-card); background: var(--color-paper-3); display: flex; justify-content: center; padding-top: var(--space-md); }
-.thumb img { width: 104px; align-self: flex-start; border-radius: 12px 12px 0 0; }
-.thumb.mac img { width: 128px; border-radius: 6px 6px 0 0; }
+.card.feature { grid-column: 1 / -1; flex-direction: row; }
+.card.feature .shot { flex: 0 0 42%; height: auto; min-height: 300px; }
+.card.feature .shot img { width: 190px; }
+.card.feature .body { flex: 1; padding: var(--space-xl); justify-content: center; }
+.card.feature h3 { font-size: var(--text-2xl); }
+.card.feature .sum { font-size: var(--text-lg); max-width: 34em; }
 .savings { margin-top: var(--space-xl); max-width: 46em; font-size: var(--text-lg); color: var(--color-ink-2); }
 .savings strong { color: var(--color-ink); font-weight: 500; }
-@media (max-width: 56rem) {
-  .row { grid-template-columns: minmax(0, 1fr) 112px; }
-  .row .case { grid-column: 1 / -1; grid-row: 2; }
-  .row .thumb { grid-column: 2; grid-row: 1; height: 140px; }
-  .thumb img { width: 80px; } .thumb.mac img { width: 100px; }
+@media (max-width: 64rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) {
+  .cards { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .card.feature { flex-direction: column; }
+  .card.feature .shot { flex: none; min-height: 0; height: 240px; }
+  .card.feature .shot img { width: 150px; }
+  .card.feature .body { padding: var(--space-lg); }
+  .card .shot { height: 200px; }
+  .card .shot img { width: 130px; }
 }
 
 /* process */
@@ -470,57 +489,83 @@ footer a:focus-visible { outline-color: var(--color-sky); }
         <h2 id="work-h">Recent work</h2>
         <p>A nonprofit site we maintain, a first website for a local café, two apps on the App Store, and three more apps we’re building now.</p>
       </div>
-      <div class="group">
-        <h3 class="gh">Websites</h3>
-        <div class="rows">
-        <article class="row">
-          <div class="id"><h3>Civics Alive Kentucky</h3><p class="kind">Website</p><a class="go" href="https://civicsalivekentucky.org" rel="noopener">Visit the site</a></div>
-          <dl class="case"><div><dt>Challenge</dt><dd>A nonprofit with no website of its own and a handoff project to finish, with no one in-house to build or maintain it.</dd></div><div><dt>Solution</dt><dd>A full build on modern WordPress, with layouts for video and quotes and online giving through Givebutter.</dd></div><div><dt>Result</dt><dd>A site they’re proud to share. We maintain it and guide their team, so they can stay focused on their mission.</dd></div></dl>
-          <figure class="thumb"><img src="img/civics-alive-kentucky.webp" width="400" height="867" loading="lazy" decoding="async" alt="Civics Alive Kentucky’s home page on a phone: the headline &quot;Knowledge they carry home.&quot; with See the program and Support the work buttons"></figure>
+      <div class="cards">
+        <article class="card feature">
+          <figure class="shot"><img src="img/civics-alive-kentucky.webp" width="400" height="867" loading="lazy" decoding="async" alt="Civics Alive Kentucky’s home page on a phone: the headline &quot;Knowledge they carry home.&quot; with See the program and Support the work buttons"></figure>
+          <div class="body">
+            <span class="badge live">Live client site</span>
+            <h3>Civics Alive Kentucky</h3>
+            <p class="kind">Website</p>
+            <p class="sum">A nonprofit’s first website, with online giving through Givebutter. We maintain it for them.</p>
+            <a class="go" href="https://civicsalivekentucky.org" rel="noopener">Visit the site</a>
+            <details class="story"><summary>Read the story</summary><dl class="case"><div><dt>Challenge</dt><dd>A nonprofit with no website of its own and a handoff project to finish, with no one in-house to build or maintain it.</dd></div><div><dt>Solution</dt><dd>A full build on modern WordPress, with layouts for video and quotes and online giving through Givebutter.</dd></div><div><dt>Result</dt><dd>A site they’re proud to share. We maintain it and guide their team, so they can stay focused on their mission.</dd></div></dl></details>
+          </div>
         </article>
-        <article class="row">
-          <div class="id"><h3>Seven Elms Café</h3><p class="kind">Website &amp; customer database</p></div>
-          <dl class="case"><div><dt>Challenge</dt><dd>A neighborhood lunch café in Lexington with a Facebook page but no website, and no record of who its customers are or who asks about catering.</dd></div><div><dt>Solution</dt><dd>The café’s first website, with the menu, hours, and story, which the owners update each day with a quick email. Catering requests and customer details are captured on the site and saved to a new database, the first the business has had.</dd></div><div><dt>Status</dt><dd>In progress. A working preview is ready for the owners to review.</dd></div></dl>
-          <figure class="thumb"><img src="img/seven-elms-cafe.webp" width="400" height="867" loading="lazy" decoding="async" alt="Seven Elms Café’s home page on a phone: the Seven Elms name over a night sky with a crescent moon, today’s open hours, a See the menu button, and a photo of the purple storefront"></figure>
+        <article class="card">
+          <figure class="shot"><img src="img/seven-elms-cafe.webp" width="400" height="867" loading="lazy" decoding="async" alt="Seven Elms Café’s home page on a phone: the Seven Elms name over a night sky with a crescent moon, today’s open hours, a See the menu button, and a photo of the purple storefront"></figure>
+          <div class="body">
+            <span class="badge wip">In progress</span>
+            <h3>Seven Elms Café</h3>
+            <p class="kind">Website &amp; customer database</p>
+            <p class="sum">The café’s first website, plus its first list of customers and catering requests.</p>
+            <details class="story"><summary>Read the story</summary><dl class="case"><div><dt>Challenge</dt><dd>A neighborhood lunch café in Lexington with a Facebook page but no website, and no record of who its customers are or who asks about catering.</dd></div><div><dt>Solution</dt><dd>The café’s first website, with the menu, hours, and story, which the owners update each day with a quick email. Catering requests and customer details are captured on the site and saved to a new database, the first the business has had.</dd></div><div><dt>Status</dt><dd>In progress. A working preview is ready for the owners to review.</dd></div></dl></details>
+          </div>
         </article>
-        </div>
+        <article class="card">
+          <figure class="shot"><img src="img/parkeet-feed.webp" width="400" height="869" loading="lazy" decoding="async" alt="Parkeet’s feed: thoughts tagged #spark and #go, with a yellow banner saying 3 thoughts are waiting to be sorted"></figure>
+          <div class="body">
+            <span class="badge live">On the App Store</span>
+            <h3>Parkeet</h3>
+            <p class="kind">iPhone app</p>
+            <p class="sum">Park an idea in two taps and sort it later. It syncs through your own iCloud.</p>
+            <a class="go" href="https://apps.apple.com/us/app/parkeet/id6823410354" rel="noopener">Download on the App Store</a>
+            <details class="story"><summary>Read the story</summary><dl class="case"><div><dt>Challenge</dt><dd>Good ideas show up at bad moments and get lost in notes, texts, and screenshots.</dd></div><div><dt>Solution</dt><dd>A holding space for ideas. Park a thought in two taps from the app, the share sheet, Siri, or the Lock Screen, then sort it into one of seven channels when you’re ready.</dd></div><div><dt>Result</dt><dd>Thoughts sync through your own iCloud, with no account, no tracking, and no server to pay for.</dd></div></dl></details>
+          </div>
+        </article>
+        <article class="card">
+          <figure class="shot"><img src="img/foqusd-read-along.webp" width="400" height="869" loading="lazy" decoding="async" alt="Foqusd’s Read Along mode: Pride and Prejudice on a dark page with the current word highlighted in red"></figure>
+          <div class="body">
+            <span class="badge live">On the App Store</span>
+            <h3>Foqusd</h3>
+            <p class="kind">iPhone &amp; iPad app</p>
+            <p class="sum">A speed reader with read-along audiobooks, all kept on the device.</p>
+            <a class="go" href="https://apps.apple.com/us/app/foqusd/id6808975864" rel="noopener">Download on the App Store</a>
+            <details class="story"><summary>Read the story</summary><dl class="case"><div><dt>Challenge</dt><dd>Long books, PDFs, and articles that are hard to stay focused on.</dd></div><div><dt>Solution</dt><dd>A speed reader with two modes, one word at a time or the full page with the current word highlighted, plus free accessibility features like high-contrast themes, bold word starts, and VoiceOver. New in version 1.2: import your own audiobook and follow each word as it plays, or have a natural voice read any book aloud.</dd></div><div><dt>Result</dt><dd>Everything stays on the device, even the audiobook transcripts and the natural voice, which works offline. No account, no ads, and zero running cost.</dd></div></dl></details>
+          </div>
+        </article>
+        <article class="card">
+          <figure class="shot"><img src="img/onmyway-landing.webp" width="400" height="869" loading="lazy" decoding="async" alt="On My Way’s pre-order page on a phone: the headline &quot;Find the next stop that’s actually on your way.&quot; with a Reserve founding access button"></figure>
+          <div class="body">
+            <span class="badge">In development</span>
+            <h3>On My Way</h3>
+            <p class="kind">iPhone app</p>
+            <p class="sum">Finds stops ahead of you, on your side of the road. Launching March 1, 2027.</p>
+            <a class="go" href="https://onmyway-app.pages.dev" rel="noopener">Join the founding list</a>
+            <details class="story"><summary>Read the story</summary><dl class="case"><div><dt>Challenge</dt><dd>“Search along route” shows stops behind you or across a divided highway, and you find out too late that the last good stop is gone.</dd></div><div><dt>Solution</dt><dd>Ask in plain words for what you need and how far off route you’ll go. It shows only stops ahead, on your side of the road, open when you arrive, then hands off to Apple or Google Maps.</dd></div><div><dt>Status</dt><dd>Not on the App Store yet. The founding-member list is open now, with launch planned for March 1, 2027.</dd></div></dl></details>
+          </div>
+        </article>
+        <article class="card">
+          <figure class="shot"><img src="img/repdraw-exercises.webp" width="288" height="470" loading="lazy" decoding="async" alt="RepDraw’s Exercises tab in dark mode: Bench Press, Chest Fly, and Incline Dumbbell Press under Chest, with Gym, Home, Barbell, and Dumbbell filters"></figure>
+          <div class="body">
+            <span class="badge">In development</span>
+            <h3>RepDraw</h3>
+            <p class="kind">iPhone app</p>
+            <p class="sum">A weight-training log that picks your next exercise. In testing now.</p>
+            <details class="story"><summary>Read the story</summary><dl class="case"><div><dt>Challenge</dt><dd>Fixed workout plans get stale, and it’s hard to remember what you lifted last time or which muscles you’ve skipped.</dd></div><div><dt>Solution</dt><dd>A weight-training log that draws your next exercise, favoring rested muscles that are behind for the week. Each card shows your last session and a target to beat. Prefer a plan? Bodyweight Boot Camp is a 12-week, no-equipment program built in.</dd></div><div><dt>Status</dt><dd>Not on the App Store. In testing now, with a body heat map, personal records, form guides, voice logging, and live calories from a Garmin watch or heart rate strap. Data stays on the phone.</dd></div></dl></details>
+          </div>
+        </article>
+        <article class="card">
+          <figure class="shot mac"><img src="img/iscoreboard-scores.webp" width="380" height="590" loading="lazy" decoding="async" alt="iScoreboard on a Mac: today’s women’s college volleyball games, each row in the two teams' colors with records and start times"></figure>
+          <div class="body">
+            <span class="badge">In development</span>
+            <h3>iScoreboard</h3>
+            <p class="kind">Mac app</p>
+            <p class="sum">Live scores for your teams, right in the Mac menu bar.</p>
+            <details class="story"><summary>Read the story</summary><dl class="case"><div><dt>Challenge</dt><dd>Apple Sports is a great way to follow scores, but it only runs on iPhone.</dd></div><div><dt>Solution</dt><dd>A menu bar app for the Mac covering MLB, NFL, NBA, and Division I college sports, with a Home Screen version for iPhone. Follow your teams on both, see live scores at a glance, and open any game for the box score, play-by-play, standings, and playoff bracket.</dd></div><div><dt>Status</dt><dd>Not on the App Store. Built for daily use, with alerts when a followed team’s game hits a big moment and a link to where each game is streaming. It’s also a test bed for the native Mac work we offer clients.</dd></div></dl></details>
+          </div>
+        </article>
       </div>
-      <div class="group">
-        <h3 class="gh">On the App Store</h3>
-        <div class="rows">
-        <article class="row">
-          <div class="id"><h3>Parkeet</h3><p class="kind">iPhone app</p><a class="go" href="https://apps.apple.com/us/app/parkeet/id6823410354" rel="noopener">Download on the App Store</a></div>
-          <dl class="case"><div><dt>Challenge</dt><dd>Good ideas show up at bad moments and get lost in notes, texts, and screenshots.</dd></div><div><dt>Solution</dt><dd>A holding space for ideas. Park a thought in two taps from the app, the share sheet, Siri, or the Lock Screen, then sort it into one of seven channels when you’re ready.</dd></div><div><dt>Result</dt><dd>Thoughts sync through your own iCloud, with no account, no tracking, and no server to pay for.</dd></div></dl>
-          <figure class="thumb"><img src="img/parkeet-feed.webp" width="400" height="869" loading="lazy" decoding="async" alt="Parkeet’s feed: thoughts tagged #spark and #go, with a yellow banner saying 3 thoughts are waiting to be sorted"></figure>
-        </article>
-        <article class="row">
-          <div class="id"><h3>Foqusd</h3><p class="kind">iPhone &amp; iPad app</p><a class="go" href="https://apps.apple.com/us/app/foqusd/id6808975864" rel="noopener">Download on the App Store</a></div>
-          <dl class="case"><div><dt>Challenge</dt><dd>Long books, PDFs, and articles that are hard to stay focused on.</dd></div><div><dt>Solution</dt><dd>A speed reader with two modes, one word at a time or the full page with the current word highlighted, plus free accessibility features like high-contrast themes, bold word starts, and VoiceOver. New in version 1.2: import your own audiobook and follow each word as it plays, or have a natural voice read any book aloud.</dd></div><div><dt>Result</dt><dd>Everything stays on the device, even the audiobook transcripts and the natural voice, which works offline. No account, no ads, and zero running cost.</dd></div></dl>
-          <figure class="thumb"><img src="img/foqusd-read-along.webp" width="400" height="869" loading="lazy" decoding="async" alt="Foqusd’s Read Along mode: Pride and Prejudice on a dark page with the current word highlighted in red"></figure>
-        </article>
-        </div>
-      </div>
-      <div class="group">
-        <h3 class="gh">In development</h3>
-        <p class="gnote">Apps we’re building now. These aren’t on the App Store yet.</p>
-        <div class="rows">
-        <article class="row">
-          <div class="id"><h3>On My Way</h3><p class="kind">iPhone app</p><a class="go" href="https://onmyway-app.pages.dev" rel="noopener">Join the founding list</a></div>
-          <dl class="case"><div><dt>Challenge</dt><dd>“Search along route” shows stops behind you or across a divided highway, and you find out too late that the last good stop is gone.</dd></div><div><dt>Solution</dt><dd>Ask in plain words for what you need and how far off route you’ll go. It shows only stops ahead, on your side of the road, open when you arrive, then hands off to Apple or Google Maps.</dd></div><div><dt>Status</dt><dd>Not on the App Store yet. The founding-member list is open now, with launch planned for March 1, 2027.</dd></div></dl>
-          <figure class="thumb"><img src="img/onmyway-landing.webp" width="400" height="869" loading="lazy" decoding="async" alt="On My Way’s pre-order page on a phone: the headline &quot;Find the next stop that’s actually on your way.&quot; with a Reserve founding access button"></figure>
-        </article>
-        <article class="row">
-          <div class="id"><h3>RepDraw</h3><p class="kind">iPhone app</p></div>
-          <dl class="case"><div><dt>Challenge</dt><dd>Fixed workout plans get stale, and it’s hard to remember what you lifted last time or which muscles you’ve skipped.</dd></div><div><dt>Solution</dt><dd>A weight-training log that draws your next exercise, favoring rested muscles that are behind for the week. Each card shows your last session and a target to beat. Prefer a plan? Bodyweight Boot Camp is a 12-week, no-equipment program built in.</dd></div><div><dt>Status</dt><dd>Not on the App Store. In testing now, with a body heat map, personal records, form guides, voice logging, and live calories from a Garmin watch or heart rate strap. Data stays on the phone.</dd></div></dl>
-          <figure class="thumb"><img src="img/repdraw-exercises.webp" width="288" height="470" loading="lazy" decoding="async" alt="RepDraw’s Exercises tab in dark mode: Bench Press, Chest Fly, and Incline Dumbbell Press under Chest, with Gym, Home, Barbell, and Dumbbell filters"></figure>
-        </article>
-        <article class="row">
-          <div class="id"><h3>iScoreboard</h3><p class="kind">Mac app</p></div>
-          <dl class="case"><div><dt>Challenge</dt><dd>Apple Sports is a great way to follow scores, but it only runs on iPhone.</dd></div><div><dt>Solution</dt><dd>A menu bar app for the Mac covering MLB, NFL, NBA, and Division I college sports, with a Home Screen version for iPhone. Follow your teams on both, see live scores at a glance, and open any game for the box score, play-by-play, standings, and playoff bracket.</dd></div><div><dt>Status</dt><dd>Not on the App Store. Built for daily use, with alerts when a followed team’s game hits a big moment and a link to where each game is streaming. It’s also a test bed for the native Mac work we offer clients.</dd></div></dl>
-          <figure class="thumb mac"><img src="img/iscoreboard-scores.webp" width="380" height="590" loading="lazy" decoding="async" alt="iScoreboard on a Mac: today’s women’s college volleyball games, each row in the two teams' colors with records and start times"></figure>
-        </article>
-        </div>
-      </div>
+
 
       <p class="savings"><strong>Why our apps cost less to run:</strong> they live on your own devices and iCloud. That means no servers to rent, no hosting bills, and no monthly fees just to keep the lights on.</p>
     </div>
