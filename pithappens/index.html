@@ -8,104 +8,154 @@
   <meta property="og:title" content="Pit Happens: stay on course to your next stop">
   <meta property="og:description" content="Ahead-only results, a strict detour limit, and last-chance alerts before long gaps.">
   <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="preload" href="../fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#1f5fbf">
   <link rel="canonical" href="https://cherlynnstevenson.com/pithappens/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="wrap top">
-    <a class="logo" href="./">Pit Happens<span class="tagline">Stay on Course</span></a>
-    <a class="btn small" href="#presale">Get founding access</a>
-  </header>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="sign hero-sign">
+    <header class="wrap top">
+      <a class="logo" href="./">Pit Happens<span class="tagline">Stay on Course</span></a>
+      <a class="btn line small" href="#presale">Get founding access</a>
+    </header>
+    <section class="wrap hero" id="main">
+      <!-- The app's home screen arrow (ios SignArrow.swift) with a longer road -->
+      <svg class="arrow" viewBox="0 -76 290 366" aria-hidden="true">
+        <g fill="none" stroke="#fff">
+          <path class="d1" pathLength="1" d="M88 290V-26" stroke-width="44"/>
+          <path class="d2" pathLength="1" d="M16 27L88 -45l72 72" stroke-width="44"/>
+          <path class="d3" pathLength="1" d="M88 268C88 200 252 236 252 128" stroke-width="24"/>
+        </g>
+        <g class="d4"><rect x="216" y="60" width="72" height="72" rx="12" fill="#fff"/><g transform="translate(231.500 73.500) scale(1.900)" fill="none" stroke="#1f5fbf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6.500A4.500 4.500 0 0 1 12.500 19h-4A4.500 4.500 0 0 1 4 14.500zM17 9.500h1.500a2.500 2.500 0 0 1 0 5H17M8.500 2.500v2.500M12.500 2.500v2.500"/></g></g>
+      </svg>
+      <div class="pitch">
+        <h1>Find the next stop that’s actually on your way.</h1>
+        <p class="lede">Say what you need: “an Arby’s, no more than half a mile off my route.” Pit Happens finds the next one ahead of you, and tells you which side of the road it’s on and whether it’s open when you get there.</p>
+        <form class="waitlist">
+          <label for="email" class="sr-only">Email</label>
+          <input id="email" name="email" type="email" required placeholder="you@email.com" autocomplete="email">
+          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only">
+          <input type="hidden" name="product" value="onmyway">
+          <button class="btn light" type="submit">Join the list</button>
+        </form>
+        <p class="under">For iPhone. Get launch news and first access. No spam. <a href="#how">See how it works</a></p>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
 
   <main>
-    <section class="wrap hero">
-      <h1>Find the next stop that's actually on your way.</h1>
-      <p class="lede">Say what you need: “an Arby's, no more than half a mile off my route.” Pit Happens finds the next one ahead of you, on your side of the road, open when you get there, with a quick way back on.</p>
-      <div class="actions">
-        <a class="btn" href="#presale">Reserve founding access</a>
-        <a class="btn ghost" href="#how">See how it works</a>
-      </div>
-    </section>
-
-    <section class="band">
+    <section class="why">
       <div class="wrap">
-        <h2>“Search along route” isn't enough.</h2>
-        <div class="grid">
-          <div class="card"><h3>It shows stops behind you</h3><p>Pit Happens only shows what's ahead, in the order you'll reach it.</p></div>
-          <div class="card"><h3>“Close” can mean 6 minutes away</h3><p>A place across a divided highway looks close but isn't. We measure the real extra driving and keep to your limit.</p></div>
-          <div class="card"><h3>You find out too late</h3><p>We warn you before a long stretch with nothing, so you never pass the last good stop.</p></div>
+        <h2>“Search along route” isn’t enough.</h2>
+      </div>
+      <div class="road">
+        <div><svg viewBox="0 0 400 250" aria-hidden="true"><path d="M-2000 150H232" stroke="#b9c1cb" stroke-width="22"/><path d="M232 150H2400" stroke="#1f5fbf" stroke-width="22"/><path d="M130 150C130 110 90 124 90 92" fill="none" stroke="#b9c1cb" stroke-width="10"/><rect x="64.0" y="40.0" width="52" height="52" rx="10" fill="#fff" stroke="#6b7686" stroke-width="2.500" stroke-dasharray="5 5"/><g transform="translate(75 51) scale(1.250)" fill="none" stroke="#6b7686" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6.500A4.500 4.500 0 0 1 12.500 19h-4A4.500 4.500 0 0 1 4 14.500zM17 9.500h1.500a2.500 2.500 0 0 1 0 5H17M8.500 2.500v2.500M12.500 2.500v2.500"/></g><text x="90" y="28" text-anchor="middle" fill="#526071">Behind you</text><circle cx="232" cy="150" r="24" fill="#fff"/><circle cx="232" cy="150" r="19" fill="#1d1d1f"/><path d="M242 150l-18 -8.500 4 8.500 -4 8.500z" fill="#fff"/><text x="232" y="204" text-anchor="middle" fill="#1d1d1f">You</text></svg><h3>It shows stops behind you</h3><p>Pit Happens only shows what’s ahead, in the order you’ll reach it.</p></div>
+        <div><svg viewBox="0 0 400 250" aria-hidden="true"><path d="M24 112H376" stroke="#b9c1cb" stroke-width="22" stroke-linecap="round"/><path d="M0 150H2400" stroke="#1f5fbf" stroke-width="22"/><path d="M30 150H322C376 150 376 112 322 112H130C112 112 110 104 110 84" fill="none" stroke="#1d1d1f" stroke-width="3.500" stroke-dasharray="3 8" stroke-linecap="round"/><rect x="84.0" y="28.0" width="52" height="52" rx="10" fill="#fff" stroke="#6b7686" stroke-width="2.500" stroke-dasharray="5 5"/><g transform="translate(95 39) scale(1.250)" fill="none" stroke="#6b7686" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6.500A4.500 4.500 0 0 1 12.500 19h-4A4.500 4.500 0 0 1 4 14.500zM17 9.500h1.500a2.500 2.500 0 0 1 0 5H17M8.500 2.500v2.500M12.500 2.500v2.500"/></g><text x="148" y="60" text-anchor="start" fill="#526071">6 minutes away</text><path d="M196 150C196 186 250 170 250 192" fill="none" stroke="#1f5fbf" stroke-width="10"/><rect x="224.0" y="188.0" width="52" height="52" rx="10" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="2.500"/><g transform="translate(235 199) scale(1.250)" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6.500A4.500 4.500 0 0 1 12.500 19h-4A4.500 4.500 0 0 1 4 14.500zM17 9.500h1.500a2.500 2.500 0 0 1 0 5H17M8.500 2.500v2.500M12.500 2.500v2.500"/></g><text x="288" y="220" text-anchor="start" fill="#1f5fbf">Your side</text></svg><h3>“Close” can mean 6 minutes away</h3><p>A place across a divided highway looks close but isn’t. We measure the real extra driving and keep to your limit.</p></div>
+        <div><svg viewBox="0 0 400 250" aria-hidden="true"><path d="M0 150H2400" stroke="#1f5fbf" stroke-width="22"/><path d="M34 150C34 110 76 124 76 92" fill="none" stroke="#1f5fbf" stroke-width="10"/><rect x="50.0" y="40.0" width="52" height="52" rx="10" fill="#1f5fbf" stroke="#1f5fbf" stroke-width="2.500"/><g transform="translate(61 51) scale(1.250)" fill="none" stroke="#fff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13v6.500A4.500 4.500 0 0 1 12.500 19h-4A4.500 4.500 0 0 1 4 14.500zM17 9.500h1.500a2.500 2.500 0 0 1 0 5H17M8.500 2.500v2.500M12.500 2.500v2.500"/></g><text x="116" y="60" text-anchor="start" fill="#1f5fbf">Last good stop</text><path d="M122 198H392M122 188v20M392 188v20" stroke="#526071" stroke-width="2.500" fill="none"/><text x="257" y="230" text-anchor="middle" fill="#526071">Long stretch with nothing</text></svg><h3>You find out too late</h3><p>We warn you before a long stretch with nothing, so you never pass the last good stop.</p></div>
+      </div>
+    </section>
+
+    <section id="how" class="band">
+      <div class="wrap how">
+        <div>
+          <h2>How it works</h2>
+          <ol class="steps">
+            <li><h3>Set your trip</h3><p>Enter where you’re headed. When you pick a stop, we hand it to Apple or Google Maps.</p></li>
+            <li><h3>Say what you need</h3><p>Type or speak in plain words. Set how far off route you’ll go: 0.25&nbsp;mi, 0.5&nbsp;mi, 1&nbsp;mi, or minutes.</p></li>
+            <li><h3>Get the next real option</h3><p>See the detour in miles and minutes, which side it’s on, and whether it’s open when you arrive.</p></li>
+          </ol>
         </div>
+        <figure class="answer">
+          <div class="ask">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10.500v1a7 7 0 0 0 14 0v-1M12 18.500V22"/></svg>
+            <p>“Coffee in the next hour and a half, no more than half a mile off my route”</p>
+          </div>
+          <ol>
+            <li>
+              <b class="ahead">14 <small>mi</small></b>
+              <div><strong>Hilltop Coffee Co.</strong><span>Right side, +0.3 mi detour</span></div>
+              <div class="arr"><span>8:38 AM</span><span class="status open"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.500 8.300l2.400 2.400 4.600-5" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>Open</span></div>
+            </li>
+            <li>
+              <b class="ahead">31 <small>mi</small></b>
+              <div><strong>Depot Street Roasters</strong><span>Right side, +0.4 mi detour</span></div>
+              <div class="arr"><span>8:53 AM</span><span class="status open"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="currentColor"/><path d="M4.500 8.300l2.400 2.400 4.600-5" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>Open</span></div>
+            </li>
+            <li>
+              <b class="ahead">52 <small>mi</small></b>
+              <div><strong>Travel Plaza Café</strong><span>Right side, +0.1 mi detour</span></div>
+              <div class="arr"><span>9:11 AM</span><span class="status unk"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.600"/><path d="M6 6.300a2 2 0 1 1 2.900 1.800c-.6.300-.9.700-.9 1.300M8 11.600v.1" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round"/></svg>Hours unknown</span></div>
+            </li>
+          </ol>
+          <figcaption>An example, Richmond, VA to Destin, FL. Stop names are made up.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="how" class="wrap">
-      <h2>How it works</h2>
-      <div class="grid">
-        <div class="step"><div class="step-num">1</div><h3>Set your trip</h3><p>Enter where you're headed. When you pick a stop, we hand it to Apple or Google Maps.</p></div>
-        <div class="step"><div class="step-num">2</div><h3>Say what you need</h3><p>Type or speak in plain words. Set how far off route you'll go: 0.25 mi, 0.5 mi, 1 mi, or minutes.</p></div>
-        <div class="step"><div class="step-num">3</div><h3>Get the next real option</h3><p>See the detour in miles and minutes, which side it's on, and whether it's open when you arrive.</p></div>
-      </div>
-    </section>
-
-    <section class="band">
+    <section class="night">
       <div class="wrap">
         <h2>What you get</h2>
         <ul class="features">
-          <li><strong>A strict detour limit.</strong> Nothing outside the distance you chose.</li>
-          <li><strong>Ahead only, your side of the road.</strong> No U-turns, no backtracking.</li>
-          <li><strong>Open when you get there.</strong> Hours are checked against your arrival time.</li>
-          <li><strong>Last-chance alerts.</strong> Gas, groceries and restrooms, before a long gap.</li>
-          <li><strong>Several errands, one plan.</strong> “Gas, a pharmacy and lunch in 2 hours,” with the fewest extra minutes.</li>
+          <li><strong>A strict detour limit.</strong> <span>Nothing outside the distance you chose.</span></li>
+          <li><strong>Ahead only, with the side shown.</strong> <span>No backtracking, and a warning if a stop may need a U-turn.</span></li>
+          <li><strong>Open when you get there.</strong> <span>Hours are checked against your arrival time.</span></li>
+          <li><strong>Last-chance alerts.</strong> <span>Gas, food and restrooms, before a long gap.</span></li>
         </ul>
+        <p class="later"><strong>Coming later:</strong> several errands in one plan.</p>
       </div>
     </section>
 
-    <section id="presale" class="wrap">
-      <h2>Founding member pre-sale</h2>
-      <div class="plans">
-        <div class="plan">
-          <h3>Free</h3>
-          <div class="price">$0</div>
-          <p>A limited number of along-route searches each month, with the detour limit and ahead-only results.</p>
-          <a class="btn ghost block" href="#signup">Join the email list</a>
-        </div>
-        <div class="plan featured">
-          <span class="tag">Founding member</span>
-          <h3>Pit Happens Plus</h3>
-          <div class="price">$19 <span>first year</span></div>
-          <p>Then $29/year, locked in for as long as you stay. Unlimited searches, last-chance alerts and errand planning.</p>
-          <a class="btn block" href="#signup" data-checkout>Reserve my spot</a>
-          <p class="fine">Driving an RV or towing? Plus with RV mode is $29 the first year.</p>
-          <p class="fine" id="presale-status">Full refund if we don't launch by March 1, 2027. See <a href="terms.html">terms</a>.</p>
+    <section id="presale">
+      <div class="wrap">
+        <h2>Founding member pre-sale</h2>
+        <div class="plans">
+          <div class="plan featured">
+            <h3>Pit Happens Plus <span class="tag">Founding member</span></h3>
+            <div class="price">$19 <span>first year</span></div>
+            <p>Then $29/year, locked in for as long as you stay. Unlimited searches and last-chance alerts.</p>
+            <a class="btn light" href="#signup" data-checkout>Reserve my spot</a>
+            <p class="fine" id="presale-status">Full refund if we don’t launch by March 1, 2027. See <a href="terms.html">terms</a>.</p>
+          </div>
+          <div class="plan">
+            <h3>Free</h3>
+            <div class="price">$0</div>
+            <p>A limited number of along-route searches each month, with the detour limit and ahead-only results.</p>
+            <a class="btn ghost" href="#signup">Join the email list</a>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="band">
-      <div class="wrap narrow faq">
+      <div class="wrap faq">
         <h2>Questions</h2>
-        <div><h3>Do I have to stop using Apple or Google Maps?</h3><p>No. Pit Happens finds the stop and hands it to the map app you already use.</p></div>
-        <div><h3>Does it work while I'm driving?</h3><p>It's built for voice: ask out loud and hear the answer. CarPlay and Android Auto are on the roadmap.</p></div>
-        <div><h3>I drive an RV or tow a trailer. Will it work for me?</h3><p>Yes. Turn on RV mode, enter your length and height once, and you only see stops your rig can get into and back out of.</p></div>
-        <div><h3>What happens when I pre-order?</h3><p>You pay $19 now and get early access when we launch. If we don't launch by March 1, 2027, you get every cent back.</p></div>
-        <div><h3>When does it launch?</h3><p>Founding members get early access by March 1, 2027.</p></div>
+        <div class="qa">
+          <div><h3>Do I have to stop using Apple or Google Maps?</h3><p>No. Pit Happens finds the stop and hands it to the map app you already use.</p></div>
+          <div><h3>Does it work while I’m driving?</h3><p>It’s built for voice: ask out loud and hear the answer. CarPlay is on the roadmap.</p></div>
+          <div><h3>Which phones does it work on?</h3><p>iPhone only, with iOS 26 or later.</p></div>
+          <div><h3>What happens when I pre-order?</h3><p>You pay $19 now and get early access when we launch. If we don’t launch by March 1, 2027, you get every cent back.</p></div>
+          <div><h3>When does it launch?</h3><p>Founding members get early access by March 1, 2027.</p></div>
+        </div>
       </div>
     </section>
 
-    <section id="signup" class="wrap signup">
-      <h2>Never pass the last good stop again.</h2>
-      <p>Get launch news and first access. No spam.</p>
-      <form class="waitlist">
-        <label for="email" class="sr-only">Email</label>
-        <input id="email" name="email" type="email" required placeholder="you@email.com" autocomplete="email">
-        <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only">
-        <input type="hidden" name="product" value="onmyway">
-        <button class="btn" type="submit">Join the list</button>
-      </form>
-      <p class="form-msg" role="status" aria-live="polite"></p>
+    <section id="signup" class="sign">
+      <div class="wrap signup">
+        <h2>Never pass the last good stop again.</h2>
+        <p>Get launch news and first access. No spam.</p>
+        <form class="waitlist">
+          <label for="email-end" class="sr-only">Email</label>
+          <input id="email-end" name="email" type="email" required placeholder="you@email.com" autocomplete="email">
+          <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" class="sr-only">
+          <input type="hidden" name="product" value="onmyway">
+          <button class="btn light" type="submit">Join the list</button>
+        </form>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </div>
     </section>
   </main>
 
