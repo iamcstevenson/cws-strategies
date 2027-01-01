@@ -182,6 +182,7 @@ footer a { color: inherit; }
 .doc p, .doc li { color: var(--muted); }
 .doc ul { padding-left: 22px; list-style: disc; }
 .doc li + li { margin-top: 8px; }
+.doc p + p, .doc ul + p { margin-top: 12px; }
 .doc { padding-bottom: 64px; }
 
 @media (max-width: 900px) {
