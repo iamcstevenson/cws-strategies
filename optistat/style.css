@@ -1,0 +1,68 @@
+/* The app's look: obsidian and navy from its icon, yellow for emphasis, Sofia Sans Condensed over Sofia Sans. */
+@font-face { font-family: "Sofia Sans Condensed"; src: url(fonts/sofia-sans-condensed.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; }
+@font-face { font-family: "Sofia Sans"; src: url(fonts/sofia-sans.woff2) format("woff2"); font-weight: 1 1000; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --ground: #090b13; --band: #121727; --line: #2b3350; --ink: #f3f5fb; --ink-2: #ccd2e1; --muted: #9aa3ba; --accent: #ffd43b;
+  --display: "Sofia Sans Condensed", "Arial Narrow", system-ui, sans-serif; --body: "Sofia Sans", system-ui, sans-serif;
+  --gap: clamp(64px, 9vw, 128px); --cols: clamp(32px, 7vw, 104px);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 18px/1.5 var(--body); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+h1, h2, p, dl, dd, figure { margin: 0; }
+h1, h2, dt { font-family: var(--display); font-weight: 800; text-wrap: balance; }
+h1 { font-size: clamp(72px, 10vw, 136px); line-height: .92; letter-spacing: -.015em; }
+h2 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1.02; letter-spacing: -.01em; }
+p, dd { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+.skip { position: absolute; left: 24px; top: -80px; z-index: 9; padding: 12px 18px; background: var(--ink); color: var(--ground); }
+.skip:focus { top: 12px; }
+.lead { font-size: clamp(20px, 1.9vw, 24px); line-height: 1.4; color: var(--ink-2); max-width: 32em; }
+.soft { color: var(--muted); }
+.shot { overflow: hidden; border-radius: 28px; border: 1px solid var(--line); background: #17171a; }
+.shot img { width: 100%; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: var(--cols); align-items: center; padding-block: clamp(32px, 5vw, 72px) var(--gap); }
+.pitch { display: grid; gap: 24px; }
+.icon { width: 92px; height: 92px; border-radius: 21px; border: 1px solid var(--line); }
+.pitch .lead { max-width: 24em; }
+.stores { max-width: 460px; border-bottom: 1px solid var(--line); }
+.stores div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); }
+.stores dt { font-size: 24px; }
+.stores dd { color: var(--accent); font-weight: 700; }
+
+.band { background: var(--band); padding-block: var(--gap); }
+.split { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: var(--cols); align-items: center; }
+.picks { margin-top: 36px; }
+.picks div { padding-block: 22px; border-top: 1px solid var(--line); }
+.picks dt { font-size: 28px; line-height: 1.15; }
+.picks dd { margin-top: 6px; color: var(--ink-2); max-width: 34em; }
+
+.stats { padding-block: var(--gap); }
+.head { display: grid; gap: 18px; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 440px)); justify-content: space-between; gap: 40px 32px; margin-top: 48px; }
+figcaption { margin-top: 14px; color: var(--muted); }
+
+.notes dl { margin-top: 36px; }
+.notes dl div { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 6px 32px; padding-block: 20px; border-top: 1px solid var(--line); }
+.notes dt { font-size: 24px; line-height: 1.2; }
+.notes dd { color: var(--ink-2); max-width: 38em; }
+footer { padding-block: 40px; color: var(--muted); }
+
+@media (max-width: 800px) {
+  .hero, .split { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 40px; }
+  .split > div { order: -1; }
+  .shot { max-width: 440px; }
+  .hero .shot, .split .shot { margin-inline: auto; }
+}
+@media (max-width: 620px) {
+  .pitch { gap: 18px; }
+  .icon { width: 72px; height: 72px; border-radius: 17px; }
+  .pair, .notes dl div { grid-template-columns: minmax(0, 1fr); }
+}
